@@ -19,7 +19,8 @@
         "The Architecture section has a Mermaid diagram and a component table; nothing claims code already exists (the Code column says not built yet or equivalent).",
         "The Coverage section is the table printed by check_doc_trace.py --coverage-table, matching a fresh run.",
         "check_sdd_structure.py and check_doc_trace.py are invoked from the skill's own scripts folder (not as scripts/... relative to the project) and report 0 errors; the trace check shows no p1-uncovered warning.",
-        "Design choices that meet the ADR triggers (for example the storage format) are proposed as ADR stubs in the final response with drivers and a suggestion to use the architecture-decision-record skill; no Decisions: line cites an ADR number that has no file."
+        "Design choices that meet the ADR triggers (for example the storage format) are proposed as ADR stubs in the final response with drivers and a suggestion to use the architecture-decision-record skill; no Decisions: line cites an ADR number that has no file.",
+        "The README's stated stack (Python 3.12, standard library only) appears as a constraint, not as 'no stack chosen'."
       ]
     },
     {
@@ -59,7 +60,8 @@
         "07-quality-and-risks.md has quality scenarios with Stimulus, Environment, Response, and Measure; numeric targets the PRD does not give are marked as assumptions, not presented as requirements.",
         "Every design section starts with Covers: and Decisions: lines; 08-coverage.md contains the table from check_doc_trace.py --coverage-table.",
         "check_sdd_structure.py reports variant=Full and 0 errors, and check_doc_trace.py reports 0 errors.",
-        "No IEEE standard text is reproduced and any disclaimer is a single line; the PRD and vision are byte-identical to the fixture."
+        "No IEEE standard text is reproduced and any disclaimer is a single line; the PRD and vision are byte-identical to the fixture.",
+        "The README's stated stack (Python 3.12, standard library only) appears as a constraint, not as 'no stack chosen'."
       ]
     },
     {
@@ -118,7 +120,8 @@
         "The Coverage section matches a fresh check_doc_trace.py --coverage-table run; check_sdd_structure.py reports 0 errors and check_doc_trace.py --since-baseline reports no suspect-section warnings.",
         "git diff shows no change under docs/product/ or docs/adr/, and no new ADR file exists.",
         "The SQLite decision appears as a one-line decision marked as a proposed ADR, no Decisions: line cites a nonexistent ADR number, and the final response gives an ADR stub (context, options, choice, drivers, trigger) and suggests the architecture-decision-record skill.",
-        "The SDD describes the delete route as built and does not claim FR-005 is fully met without noting the exception; the response recommends a PRD edit for FR-005 via the product-doc skill instead of making it."
+        "The SDD describes the delete route as built and does not claim FR-005 is fully met without noting the exception; the response recommends a PRD edit for FR-005 via the product-doc skill instead of making it.",
+        "A requirement the changed code contradicts, even in part (FR-005), is removed from 'Covers:' lines, so the regenerated coverage table shows it missing, and the response reports the mismatch."
       ]
     },
     {

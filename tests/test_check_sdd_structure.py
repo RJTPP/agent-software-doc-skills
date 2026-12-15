@@ -543,6 +543,18 @@ class Lite(CheckerCase):
         self.assertEqual(code, 0)
         self.assertIn("coverage-stale", self.codes(payload))
 
+    def test_coverage_section_references_are_compared(self) -> None:
+        self.product()
+        self.lite()
+        index = self.dir / "docs/sdd/index.md"
+        _, payload = self.run_check()
+        self.assertNotIn("coverage-stale", self.codes(payload))
+        text = index.read_text(encoding="utf-8")
+        row = next(line for line in text.splitlines() if line.startswith("| FR-001 |"))
+        index.write_text(text.replace(row, row.replace("docs/sdd/index.md:", "docs/sdd/index.md:9", 1)), encoding="utf-8")
+        _, payload = self.run_check()
+        self.assertIn("coverage-stale", self.codes(payload))
+
     def test_placeholders_and_markers(self) -> None:
         self.product()
         self.lite(LITE.replace("Invoicer is a single", "<What it does> TODO. Invoicer is a single"))

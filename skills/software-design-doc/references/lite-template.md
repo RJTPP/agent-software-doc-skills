@@ -9,7 +9,7 @@ One file, `docs/sdd/index.md`, for small or single-service systems. It is the pl
 - **No PRD**: omit the `Covers:` lines (or write `Covers: none`) and say in Overview And Scope that requirements are unknown. Keep `Decisions:` lines when the project has ADRs.
 - **Architectural level**: components, responsibilities, flows, data, and contracts, not a file-by-file listing. Name code locations only in the component table's Code column (or the Full catalog's Code field), so drift checks can map changed files to sections.
 - **Backticks** around paths, routes, and types (`/invoices/{id}`, `List<Invoice>`) so they are not mistaken for template placeholders.
-- **Rationale** lives in ADRs. With ADRs, each decision is one bullet linking its record. Without ADRs, give the decision, the main alternative, and the reason in two or three lines.
+- **Rationale** lives in ADRs. With ADRs, each decision is one bullet linking its record. Without ADRs, give the decision, the main alternative, and the reason in two or three lines; when the document is drafted from code, prefix alternatives and reasons the code and README do not state with `Assumption:`.
 - **Coverage** is generated: paste the table printed by `check_doc_trace.py --coverage-table`, as the last edit of a run. Never edit it by hand.
 - Mark unknowns `Assumption:` and keep invented detail out.
 
