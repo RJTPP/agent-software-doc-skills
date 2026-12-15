@@ -3,6 +3,7 @@
     {
       "source": "shared/doc-tree-conventions.md",
       "destinations": [
+        "skills/product-doc/references/doc-tree-conventions.md",
         "skills/software-design-doc/references/doc-tree-conventions.md",
         "skills/architecture-decision-record/references/doc-tree-conventions.md"
       ]
@@ -10,6 +11,7 @@
     {
       "source": "scripts/check_doc_trace.py",
       "destinations": [
+        "skills/product-doc/scripts/check_doc_trace.py",
         "skills/software-design-doc/scripts/check_doc_trace.py",
         "skills/architecture-decision-record/scripts/check_doc_trace.py"
       ]
@@ -17,6 +19,7 @@
     {
       "source": "scripts/check_doc_artifacts.py",
       "destinations": [
+        "skills/product-doc/scripts/check_doc_artifacts.py",
         "skills/software-design-doc/scripts/check_doc_artifacts.py",
         "skills/architecture-decision-record/scripts/check_doc_artifacts.py"
       ]

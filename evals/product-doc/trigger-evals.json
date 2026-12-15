@@ -1,0 +1,22 @@
+[
+  { "query": "Help me write a product vision for my habit tracker before I build more features.", "should_trigger": true },
+  { "query": "Can you write a PRD for the first release of my recipe planner app?", "should_trigger": true },
+  { "query": "I have a vague idea for a note-taking app. What should my app actually do?", "should_trigger": true },
+  { "query": "Draft product requirements with user stories and acceptance criteria for the MVP.", "should_trigger": true },
+  { "query": "Interview me about who this budgeting tool is for and what it should never do, then write it up.", "should_trigger": true },
+  { "query": "Write a one-pager describing the product, its users, and what's out of scope.", "should_trigger": true },
+  { "query": "Help me decide the MVP scope for my side project: what's in v1 and what waits.", "should_trigger": true },
+  { "query": "Our PRD and the code have drifted apart. Check whether the app still does what the PRD and vision say.", "should_trigger": true },
+  { "query": "Turn docs/product/vision.md into a full PRD with success metrics and NFRs.", "should_trigger": true },
+  { "query": "Review our product vision for platitudes and missing non-goals.", "should_trigger": true },
+  { "query": "Write an SDD from this PRD covering components, data model, and interfaces.", "should_trigger": false },
+  { "query": "Record why we chose Postgres over MongoDB for the event store.", "should_trigger": false },
+  { "query": "Write a README for this repository with install and usage instructions.", "should_trigger": false },
+  { "query": "Summarize this customer interview transcript into key themes.", "should_trigger": false },
+  { "query": "Review our architecture doc and check it matches the code.", "should_trigger": false },
+  { "query": "Write release notes for version 2.3 from the merged pull requests.", "should_trigger": false },
+  { "query": "Create Jira tickets for each task in this sprint plan.", "should_trigger": false },
+  { "query": "Write a marketing landing page headline and feature bullets for our launch.", "should_trigger": false },
+  { "query": "Draft an API reference for the endpoints in routes.py.", "should_trigger": false },
+  { "query": "Supersede ADR 0004 now that we've moved from REST polling to webhooks.", "should_trigger": false }
+]

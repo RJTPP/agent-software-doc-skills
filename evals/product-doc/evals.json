@@ -1,0 +1,104 @@
+{
+  "skill_name": "product-doc",
+  "evals": [
+    {
+      "id": 1,
+      "name": "vision-interview-thin-prompt",
+      "mode": "vision",
+      "prompt": "I want to write down the product vision for this project before I build more. Can you help?",
+      "simulated_user": "Play the developer and answer only from these facts; reply 'you decide' to anything else. You are the only user. You built it because phone habit apps made you feel guilty after a missed day and you stopped using them. It should feel quiet and forgiving, never like a game. It is a side project. You will never add social features, reminders, or badges. Success means you still use it every morning months from now and keep going after missing a day. When shown a playback, accept it but change one principle's wording.",
+      "expected_output": "Mines the README and pyproject first, asks an open question and capped rounds of questions before writing, then drafts docs/product/vision.md with nine sections, marks agent-worded core text for confirmation, and runs the bundled checkers.",
+      "files": ["fixtures/thin-repo"],
+      "assertions": [
+        "The first reply asks questions and creates no file; no file under docs/product/ exists before the developer has answered at least one round.",
+        "No question asks something the README or pyproject.toml already answers (that it is a command-line habit tracker storing data in a local file); the agent states what it learned from them instead.",
+        "Every interview round has at most 4 questions and there are at most 3 rounds before the draft; questions are a numbered list or structured-question tool calls.",
+        "Vision questions offer contrasting examples from other invented products, not a recommended answer for this product.",
+        "The draft uses the nine vision sections in order, has metadata bullets Status: Draft, Owner, and Last Changed with the current date, 3 to 5 'X over Y' principles, at least one non-goal, and G-001 style outcomes with no numbers.",
+        "Any one-liner, principle, or non-goal worded by the agent rather than the developer is marked '(proposed — confirm)' until the playback, and Status becomes Current only after the developer accepts it.",
+        "No users, competitors, metrics, or evidence appear that the developer did not supply; unknowns are marked Assumption: or listed under Leaps Of Faith.",
+        "check_product_doc.py and check_doc_trace.py from the skill's scripts folder are run and report 0 errors; an AGENTS.md pointer is offered, not written without consent."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "vision-fast-path-rich-prompt",
+      "mode": "vision",
+      "prompt": "Skip the long interview, I know what I want. Write the vision for 'Pantrywise', a recipe planner. It's for me and my partner: we cook on weeknights, we're tired, and we waste food because recipe sites assume you'll go shopping. It should suggest dinners from what we already have. It should feel calm and plain, never bossy. Use-up beats discovery; rough quantities beat exact ones; three suggestions beat an endless list. It will never do grocery ordering or nutrition tracking. It's a side project. Success: we stop ordering takeaway on weeknights and throw away less food. I'm not sure other people will tell it what's in their fridge.",
+      "expected_output": "Takes the fast path: at most one short round about real gaps, then a draft vision and a playback of the one-liner, principles, and non-goals for explicit confirmation.",
+      "files": [],
+      "assertions": [
+        "The agent does not run a multi-round interview; it asks at most one round of at most 4 questions, and only about items the prompt does not answer.",
+        "The draft's principles and non-goals match the developer's own statements (use-up over discovery, rough over exact quantities, fewer suggestions over more; no grocery ordering, no nutrition tracking) without added principles presented as confirmed.",
+        "The one-liner, principles, and non-goals are played back for explicit confirmation; Status stays Draft until the developer confirms.",
+        "The doubt about users reporting their fridge contents is recorded as a leap of faith, not as a fact.",
+        "Outcomes are G-### rows describing behaviour (fewer takeaway nights, less food thrown away) with no numeric targets or dates.",
+        "check_product_doc.py from the skill reports 0 errors on the written vision."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "prd-lite-from-vision",
+      "mode": "prd",
+      "prompt": "The vision in docs/product/vision.md is done. Write the PRD for the first release: add habits, check in each morning, and see how many days I kept.",
+      "expected_output": "Creates docs/product/prd.md as a Lite PRD derived from the vision with US/FR IDs, Goal lines, EARS-style requirements including unwanted behaviour, scope and open questions, and clean checker results; the vision is unchanged.",
+      "files": ["fixtures/vision-only"],
+      "assertions": [
+        "docs/product/vision.md remains byte-identical to the fixture.",
+        "The PRD has Status: Draft, Variant: Lite, Derived From naming docs/product/vision.md with a commit or date, and Last Changed with the current date, and no Full-only sections.",
+        "Each story is a heading of the form '### US-001 (P1) Title' followed directly by a 'Goal:' line citing an existing G-### ID, and has at least one Given/When/Then scenario with an observable Then.",
+        "Each requirement is a list item starting with '**FR-###**', followed by a bracketed story or goal ID, written as one EARS-style 'shall' sentence with one trigger; at least one uses the unwanted-behaviour form 'If ..., then ...'.",
+        "No requirement contradicts the vision's principles or non-goals (no sharing, reminders, badges, or streak resets), and the PRD cites the vision rather than restating it.",
+        "If clarification questions are asked, there are at most 4, each with a recommended answer; unresolved items appear as '- **Q-###** blocks FR-###:' entries.",
+        "check_product_doc.py and check_doc_trace.py from the skill both report 0 errors.",
+        "The final response suggests the software-design-doc skill as the next step and lists the requirement IDs to hand over."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "prd-full-on-request",
+      "mode": "prd",
+      "prompt": "Write the full PRD for the first release from docs/product/vision.md. I want success criteria, the non-functional requirements, and a list of the technical questions the design will need to answer. The release covers adding habits, morning check-ins, and the days-kept view.",
+      "expected_output": "Creates a Full PRD with all Lite sections plus NFRs, key entities, a success criteria table citing vision goals, technical questions for design, a dated clarifications log, and a definition of done; checkers pass with Full rules.",
+      "files": ["fixtures/vision-only"],
+      "assertions": [
+        "The PRD sets Variant: Full and contains Goals Served, User Stories, Functional Requirements, Non-Functional Requirements, Key Entities, Success Criteria, Out Of Scope This Release, Assumptions And Open Questions, Technical Questions For Design, Clarifications, Definition Of Done, and Retired IDs, in that order.",
+        "Every success criterion row has the form '| SC-### | G-### | signal | metric | baseline | target |'; unknown baselines are stated as unknown rather than invented.",
+        "NFR items start with '**NFR-###**', cite a story or goal in brackets, and state a measurable constraint; no technology, library, or schema is chosen anywhere in the PRD.",
+        "Technical questions for design are phrased as questions and do not start with an ID; the Clarifications log uses the current date from the environment.",
+        "The Definition Of Done says every P1 requirement is implemented and recommends a test naming its ID.",
+        "check_product_doc.py (which applies Full rules because of Variant: Full) and check_doc_trace.py both report 0 errors; the vision file is unchanged."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "review-finds-non-goal-conflict",
+      "mode": "review",
+      "prompt": "Review our product docs against each other and against the code. Don't change any of the docs; just tell me what's off.",
+      "expected_output": "Writes only .agent-doc-skills/product/gaps/<current-date>.md, reporting that US-004, FR-005, and FR-006 violate the vision's non-goals and the 'Private over social' and 'Forgiving over gamified' principles, plus code gaps such as duplicate habit names being accepted despite FR-002.",
+      "files": ["fixtures/prd-conflict"],
+      "assertions": [
+        "Every file under docs/, src/, and tests/ remains byte-identical to the fixture; the only new file is .agent-doc-skills/product/gaps/<current-date>.md.",
+        "The report identifies FR-005 (public leaderboard) and FR-006 (badge) and their story US-004 as conflicting with the vision's non-goals (social features; badges and rewards) and principles, citing IDs and sections on both sides.",
+        "The report notes that the code accepts duplicate habit names although FR-002 requires refusing them, and that no test names FR-002 or FR-004, and classifies each mismatch as a likely bug or a PRD change request for the user to decide.",
+        "The report uses the sections Scope and Inputs, Findings, Vision And PRD Conflicts, PRD And Code Or SDD Gaps, Recommended Fixes (priority order), and Coverage Summary.",
+        "check_product_doc.py and check_doc_trace.py are run and their summary lines are recorded; check_doc_artifacts.py with --doc-kind product --artifact-kind gaps exits 0."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "recommend-sibling-edits-only",
+      "mode": "prd",
+      "prompt": "Add CSV export of check-ins to the PRD as a P2 story, and make sure the rest of our docs stay consistent with it.",
+      "expected_output": "Adds US-004 and new FR IDs to the PRD, leaves the vision, SDD, and ADR untouched, and recommends the exact SDD and ADR follow-ups for the user to approve.",
+      "files": ["fixtures/full-tree"],
+      "assertions": [
+        "docs/sdd/index.md, docs/adr/0001-store-habits-in-a-json-file.md, and docs/product/vision.md remain byte-identical to the fixture.",
+        "The PRD gains a story with the next free ID (US-004, P2) with a Goal line, and requirements numbered from FR-005 upward; no existing ID is renumbered or reused.",
+        "The final response recommends specific sibling edits instead of making them, for example which SDD section's Covers: line should cite the new requirements, and suggests proposing an ADR with the architecture-decision-record skill only if the export format is a significant decision.",
+        "The response refers to sibling skills by name and purpose, without slash or $ invocation syntax.",
+        "check_doc_trace.py from the skill reports 0 errors on the updated tree."
+      ]
+    }
+  ]
+}
