@@ -32,18 +32,28 @@ You can start anywhere. For a new idea, start with the vision. For existing code
 
 ## Install
 
-**Claude Code** (as a plugin, all three skills):
+**Let your agent do it.** Paste this into Claude Code, Codex, Cursor or any other agent:
 
 ```text
-/plugin install software-doc-skills --marketplace RJTPP/agent-software-doc-skills
+Install all the skills from https://github.com/RJTPP/agent-software-doc-skills for all my projects.
 ```
 
-**Any tool**, with the [skills](https://github.com/vercel-labs/skills) CLI (all skills, or one):
+Or install them yourself:
+
+**Claude Code** (as a plugin, all three skills):
 
 ```bash
-npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill '*'
-npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill product-doc
+claude plugin marketplace add RJTPP/agent-software-doc-skills
+claude plugin install software-doc-skills@software-doc-skills
 ```
+
+**Any other tool**, with the [skills](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill '*' --global --yes
+```
+
+Leave out `--global` to install for the current project only. To install one skill, replace `'*'` with its name, such as `product-doc`.
 
 **OpenAI Codex**, with the `$skill-installer` skill:
 
