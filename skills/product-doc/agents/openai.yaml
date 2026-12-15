@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Doc"
+  short_description: "Interview for a product vision, derive a PRD, and review both"
+  default_prompt: "Use $product-doc to interview me for a one-page product vision, derive a PRD with stable requirement IDs from it, or review the vision and PRD against the code."
+policy:
+  allow_implicit_invocation: true
