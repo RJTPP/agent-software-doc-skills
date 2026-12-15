@@ -1,107 +1,106 @@
 # Agent Software Doc Skills
 
-**A collection of agent skills** for drafting, reviewing, and improving software documentation, aligned with the [Agent Skills open specification](https://agentskills.io/specification).
+**Agent skills that take a project from product intent to built software, with documents that stay true.** They work in Claude Code, OpenAI Codex, and any tool that supports the [Agent Skills](https://agentskills.io/specification) format.
 
-## Table of Contents
+```text
+product-doc                  software-design-doc           architecture-decision-record
+vision.md ──► prd.md  ──►  SDD (plan) ──► build ──► SDD (as-built)
+                                            │              ▲
+                                            └──►  ADRs  ───┘
+```
 
-- [Agent Software Doc Skills](#agent-software-doc-skills)
-  - [Table of Contents](#table-of-contents)
-  - [Available Skills](#available-skills)
-  - [Standards and Copyright Notice](#standards-and-copyright-notice)
-  - [Quick Start](#quick-start)
-  - [Install Specific Skill](#install-specific-skill)
-    - [Copy-Paste Installation](#copy-paste-installation)
-  - [Future Plans](#future-plans)
-    - [Skills](#skills)
-    - [Intended Documentation Flow](#intended-documentation-flow)
+| Skill | Writes | Use it to |
+| --- | --- | --- |
+| [product-doc](skills/product-doc) | `docs/product/vision.md`, `docs/product/prd.md` | Capture what you want to build and why through a short interview, then turn it into a PRD with numbered requirements |
+| [software-design-doc](skills/software-design-doc) | `docs/sdd/` | Plan how the PRD will be built, document existing code, check whether the design has drifted, and sync it to as-built† |
+| [architecture-decision-record](skills/architecture-decision-record) | `docs/adr/` | Record why each important technical choice was made, and replace old decisions without losing history |
 
-## Available Skills
+† Loosely inspired by IEEE 1016. See [Standards and Copyright Notice](#standards-and-copyright-notice).
 
-| Skill                                             | Description                                                                                                                |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [software-design-doc](skills/software-design-doc) | Draft, review, update, and drift-check **Software Design Descriptions (SDD)** with an **IEEE 1016-2009-inspired** pragmatic structure.† |
-| [architecture-decision-record](skills/architecture-decision-record) | Draft, review, and supersede **Architecture Decision Records (ADR)** with context, alternatives, consequences, and preserved history. |
+## How the Documents Fit Together
 
-† See [Standards and Copyright Notice](#standards-and-copyright-notice).
+Each document holds one kind of truth, and each cites the one above it by ID:
 
-## Standards and Copyright Notice
+- **Vision**: your intent. One page: why the product exists, who it is and isn't for, how it should feel, your principles, what you refuse to build, and what success looks like (`G-001`). No features, dates, or numbers, so it stays true.
+- **PRD**: the contract for a release. Stories (`US-001`), requirements (`FR-001`, `NFR-001`), and success criteria (`SC-001`), each with an ID that never changes meaning.
+- **SDD**: how the system is built. Every section says which requirements it covers (`Covers: FR-001`) and which decisions it relies on (`Decisions: ADR-0001`). It starts as the plan and, after the build, is synced to match the code.
+- **ADRs**: why one choice was made, and which requirements drove it (`Drivers: FR-001`). Never rewritten: a new decision replaces an old one.
 
-- This repository provides independently authored templates, checklists, and workflows informed by IEEE 1016-2009 concepts.
-- It does not include IEEE standard text, figures, or tables, and it is not a substitute for the official standard.
-- This repository is unofficial guidance.
-- IEEE standards are copyrighted by IEEE; use a properly licensed copy when you need normative wording.
-- "IEEE" and related marks are trademarks of IEEE.
-- Official IEEE standard page: [IEEE Std 1016-2009](https://standards.ieee.org/ieee/1016/4502/).
-- See [NOTICE](NOTICE) for the third-party standards notice included in this repository.
+Because the IDs link everything, a bundled checker can tell you which design sections are out of date after a requirement changes, which requirements nothing covers, and which P1 requirements have no test. The full rules are in [shared/doc-tree-conventions.md](shared/doc-tree-conventions.md), and the design behind the set is in [docs/skill-tree-design.md](docs/skill-tree-design.md).
 
-## Quick Start
+You can start anywhere. For a new idea, start with the vision. For existing code, start with the SDD (it can be written from the code), then record past decisions as ADRs, and write the vision and PRD when you need them.
 
-To install all skills, use the following command:
+## Install
 
-- Install with [skills](https://github.com/vercel-labs/skills) CLI (recommended):
+**Claude Code** (as a plugin, all three skills):
+
+```text
+/plugin install software-doc-skills --marketplace RJTPP/agent-software-doc-skills
+```
+
+**Any tool**, with the [skills](https://github.com/vercel-labs/skills) CLI (all skills, or one):
 
 ```bash
 npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill '*'
+npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill product-doc
 ```
 
-- Install with **OpenAI Codex** via `$skill-installer` skill:
+**OpenAI Codex**, with the `$skill-installer` skill:
 
-```md
+```text
 $skill-installer install all skills from RJTPP/agent-software-doc-skills
 ```
 
-## Install Specific Skill
+## Usage
 
-To install a specific skill, replace the `<SKILL_NAME>` in the following command with the name of the skill you want to install:
+Ask in your own words; the skills pick a mode from your request.
 
-- For Skills CLI:
+| You say | Skill and mode | Result |
+| --- | --- | --- |
+| "Help me write down what this app is for." | `product-doc` vision | A short interview, then a one-page vision for you to confirm |
+| "Write the PRD for the first release." | `product-doc` prd | A Lite PRD from the vision (say "full PRD" for NFRs, metrics, and more) |
+| "Does our PRD still match the vision?" | `product-doc` review | A dated report; documents unchanged |
+| "Plan how we'll build this PRD." | `software-design-doc` draft | A Lite SDD (say "full" for larger systems) |
+| "Document the architecture of this repo." | `software-design-doc` draft | An SDD written from the code |
+| "Is our design doc out of date?" | `software-design-doc` drift-check | A dated drift report |
+| "Update the SDD to match the code." | `software-design-doc` sync | The SDD brought to as-built |
+| "Record why we chose SQLite." | `architecture-decision-record` draft | One ADR and an index row |
+| "We changed our mind about ADR 7." | `architecture-decision-record` supersede | A new ADR; the old one stays, marked Superseded |
 
-```bash
-npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill <SKILL_NAME>
-```
+Reports are kept apart from your documents, in `.agent-doc-skills/<product|sdd|adr>/`.
 
-- For OpenAI Codex:
+### Checks
 
-```md
-$skill-installer install <SKILL_NAME> from RJTPP/agent-software-doc-skills
-```
-
-### Copy-Paste Installation
-
-- [`software-design-doc`](skills/software-design-doc/):
-
-```bash
-npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill software-design-doc
-```
-
-- [`architecture-decision-record`](skills/architecture-decision-record/):
+Each skill runs its own structure checker plus a shared trace check. Run them yourself with the script from an installed skill, for example:
 
 ```bash
-npx skills add https://github.com/RJTPP/agent-software-doc-skills --skill architecture-decision-record
+python3 <skill-dir>/scripts/check_doc_trace.py --root .                              # broken or missing links between documents
+python3 <skill-dir>/scripts/check_doc_trace.py --root . --since-baseline             # design sections whose requirements changed
+python3 <skill-dir>/scripts/check_doc_trace.py --root . --tests "tests/**/*.py"      # P1 requirements no test names
 ```
 
-## Future Plans
+They print only problems and one summary line, and need Python 3.9+ with no extra packages. Naming a requirement in a test (`test_fr_004_rejects_empty_upload`) is optional; it lets the checker show test coverage.
 
-The items below are exploratory roadmap candidates and may change in the future.
+## Upgrading From 0.x
 
-### Skills
+Version 1.0.0 redesigns `software-design-doc` and adds `product-doc`. Existing installs update in place.
 
-| Skill                     | Description                                                                                                                                                                                                                             | Reference                                          |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| product-requirements-doc  | Elicit business goals from the user and produce a structured **Product Requirements Document (PRD)**.                                                                                                                                   | Industry practice (no formal IEEE standard)        |
-| software-requirements-doc | Draft and review **Software Requirements Specifications (SRS/SRD)** with an IEEE 29148-2018-inspired structure.                                                                                                                         | IEEE 29148-2018                                    |
-| readme-creator            | Create/update **README.md** from repository context, with optional related repository documentation consistency updates.                                                                                                                | Repository documentation best practices            |
-| docs-composer             | Compose the full documentation suite by coordinating the available skills together end-to-end.                                                                                                                                          | —                                                  |
-| docs-openspec-sync        | Bridge formal docs and [OpenSpec](https://github.com/Fission-AI/OpenSpec) tasks — convert SDD/SRD into OpenSpec change artifacts, or sync OpenSpec tasks back to docs. Detects if OpenSpec is installed and guides installation if not. | [OpenSpec](https://github.com/Fission-AI/OpenSpec) |
+- **SDDs from 0.4 and earlier** used a longer multi-file layout (`01-introduction.md` to `16-design-decisions-locked.md`). Ask: "Convert our SDD to the new layout." The skill moves the content that is still correct into the new Lite or Full shape and removes the old files. Review the result as a normal change.
+- **Drift baselines** are unchanged: the SDD's `Doc Baseline Commit` still works, and drift checks now also watch `docs/product/`.
+- **ADRs** stay valid as they are. New and edited ADRs gain a `Drivers:` line; accepted ADRs are now frozen except for their status.
+- **Modes**: the SDD skill's modes are now `draft`, `review`, `drift-check`, and `sync` (previously `draft+review`, `draft-only`, `review-only`, `drift-check`). The ADR skill's modes are unchanged.
 
-### Intended Documentation Flow
+## Ideas for Later
 
-```text
-PRD  →  SRD  →  SDD  ─────────────►  (implementation)  →  README.md
-                  │                          ▲
-                  ├──►  ADR  ────────────────┤
-                  └──►  OpenSpec tasks  ─────┘
-                        (via docs-openspec-sync)
-```
+- **readme-creator**: create and update a project README from its documents and code.
 
-Each skill would handle one layer of the pipeline, from high-level business requirements through to a deployable, documented project.
+## Standards and Copyright Notice
+
+- The templates, checklists, and workflows here are independently authored. `software-design-doc` is loosely inspired by concepts from IEEE 1016-2009.
+- This repository does not include IEEE standard text, figures, or tables, and is not a substitute for the official standard or evidence of conformance to it.
+- IEEE standards are copyrighted by IEEE; use a properly licensed copy when you need normative wording. "IEEE" and related marks are trademarks of IEEE.
+- Official page: [IEEE Std 1016-2009](https://standards.ieee.org/ieee/1016/4502/). See [NOTICE](NOTICE) for the third-party notice.
+
+## License
+
+[MIT](LICENSE)
