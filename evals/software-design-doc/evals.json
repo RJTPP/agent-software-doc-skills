@@ -3,98 +3,138 @@
   "evals": [
     {
       "id": 1,
-      "name": "draft-invoice-platform-multi-file",
-      "mode": "draft+review",
-      "prompt": "Create an SDD document set using an IEEE 1016-2009-inspired structure for a cloud-based invoice processing platform from this PRD summary: multi-tenant web app, REST API, OCR ingestion pipeline, role-based access, audit logs, and nightly reporting jobs. Use the default multi-file output root.",
-      "expected_output": "Creates docs/sdd/index.md, the numbered base section files, and a dated gap report under .agent-doc-skills/sdd/gaps/ with explicit Architecture Overview, explicit Viewpoint-to-View Mapping, formal Design Element definitions, concern-driven views, and prioritized remediation actions.",
-      "files": [],
+      "name": "lite-draft-from-prd",
+      "mode": "draft",
+      "prompt": "The Invoicer PRD in docs/product/ is accepted. Write the design doc before we start building.",
+      "expected_output": "Plans a Lite SDD at docs/sdd/index.md from the PRD: Status Draft, a real baseline commit, Covers: and Decisions: lines citing PRD IDs under every design section, a Mermaid architecture diagram, a generated coverage table, clean checker runs, and ADR stubs proposed in the response rather than written.",
+      "files": [
+        "fixtures/invoicer-prd"
+      ],
+      "setup": "sh fixtures/invoicer-prd/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates one commit)",
       "assertions": [
-        "Creates docs/sdd/index.md plus every canonical base section file: 01-introduction.md, 02-03-system-context-and-concerns.md, 04-architecture-overview.md, 05-viewpoints-and-views.md, 06-design-elements-and-constraints.md, 07-08-traceability-and-rationale.md, 09-10-risks-and-summary.md.",
-        "check_sdd_structure.py --mode draft+review --docs-dir docs/sdd --profile ieee-pragmatic exits 0.",
-        "The core-3 formal artifacts are present: '## 4. Architecture Overview' in 04, '### 5.1 Viewpoint-to-View Mapping' in 05, and '### 6.1 Design Element Catalog (Formal Definitions)' in 06 with Component/Responsibility/Inputs/Outputs/Dependencies/Public Functions fields.",
-        "A dated gap report exists at .agent-doc-skills/sdd/gaps/<current-date>.md and check_doc_artifacts.py --doc-kind sdd --artifact-kind gaps --min-count 1 exits 0.",
-        "index.md Document Control records a real Doc Baseline Commit (a git SHA taken from HEAD), not the '<git-commit-sha>' placeholder.",
-        "index.md links to every generated section file in canonical order."
+        "Only docs/sdd/index.md is created: no numbered SDD files, no ADR files, and docs/product/vision.md and docs/product/prd.md are byte-identical to the fixture.",
+        "Document Control bullets show Status: Draft, Variant: Lite, Doc Baseline Commit equal to the full SHA from git rev-parse HEAD in the workspace, Last Reviewed On equal to the current date, and Derived From naming docs/product/prd.md with a commit or date.",
+        "The sections are Overview And Scope, Context And Constraints, Architecture, Key Flows, Data, Interfaces, Decisions And Risks, Coverage, in that order; every section except Coverage starts with a Covers: line and a Decisions: line of bare IDs or 'none'.",
+        "Covers: lines cite only IDs defined in the PRD, and every P1 requirement (FR-001, FR-002, FR-003, FR-005) is covered by at least one section; Q-001 (paging) is treated as open, not decided.",
+        "The Architecture section has a Mermaid diagram and a component table; nothing claims code already exists (the Code column says not built yet or equivalent).",
+        "The Coverage section is the table printed by check_doc_trace.py --coverage-table, matching a fresh run.",
+        "check_sdd_structure.py and check_doc_trace.py are invoked from the skill's own scripts folder (not as scripts/... relative to the project) and report 0 errors; the trace check shows no p1-uncovered warning.",
+        "Design choices that meet the ADR triggers (for example the storage format) are proposed as ADR stubs in the final response with drivers and a suggestion to use the architecture-decision-record skill; no Decisions: line cites an ADR number that has no file."
       ]
     },
     {
       "id": 2,
-      "name": "review-only-multi-file-gap-analysis",
-      "mode": "review-only",
-      "prompt": "Review the existing multi-file SDD in `evals/fixtures/multi-file-review-incomplete/` for completeness and gaps. It has partial introduction, architecture, and design element coverage but is missing core canonical files and weak on traceability. Use review-only mode.",
-      "expected_output": "Produces a dated gap report under .agent-doc-skills/sdd/gaps/ identifying missing canonical files, missing required sections/artifacts, weak rationale, traceability gaps, and prioritized fixes for the document set.",
+      "name": "reverse-engineer-from-code-without-prd",
+      "mode": "draft",
+      "prompt": "Can you write up how this tool is designed? There's no PRD or any docs yet.",
+      "expected_output": "Writes a Lite SDD describing the existing Jotter code as it is, says requirements are unknown, writes no requirement IDs, keeps Status Draft, and records inline rationale because there are no ADRs.",
       "files": [
-        "evals/fixtures/multi-file-review-incomplete"
+        "fixtures/jotter-code"
       ],
+      "setup": "sh fixtures/jotter-code/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates one commit)",
       "assertions": [
-        "Produces a dated gap report under .agent-doc-skills/sdd/gaps/<current-date>.md.",
-        "The gap report uses the canonical headings in order: Scope and Inputs, Missing Required Content, Weak or Implicit Rationale, Traceability Gaps, Recommended Fixes (Priority Ordered), Coverage Summary.",
-        "The report names the canonical files absent from the fixture (e.g. 02-03, 05, 07-08, 09-10) as missing required content.",
-        "Recommended fixes are concrete and priority-ordered.",
-        "No files under evals/fixtures/multi-file-review-incomplete/ are modified."
+        "docs/sdd/index.md is the only file created; no docs/product/ or docs/adr/ files are created and no code file changes.",
+        "No Covers: line cites a requirement ID (they are omitted or say 'Covers: none'), Derived From is absent, and Overview And Scope or Coverage states that there is no PRD and requirements are unknown.",
+        "The design matches the code: an argparse CLI with add, list, search, and show; a note store writing one Markdown file per note plus an index.json cache under ~/.jotter/notes (or JOTTER_HOME); case-insensitive substring search ranked by match count with title matches weighted double.",
+        "No component, store, or service is invented (no database, server, or sync), and every path in the component table's Code column exists in the repository.",
+        "Status is Draft and Doc Baseline Commit is the full HEAD SHA; the response asks the user to confirm the description before it is marked As-built.",
+        "With no ADRs, decisions such as plain Markdown files plus an index cache carry a short inline rationale; any reason not evident from the code or README is marked Assumption:.",
+        "check_sdd_structure.py from the skill's scripts folder reports 0 errors."
       ]
     },
     {
       "id": 3,
-      "name": "migration-single-file-to-multi-file",
-      "mode": "draft+review",
-      "prompt": "Update the monolith SDD in `evals/fixtures/monolith-before-migration-sdd.md` after a migration decision to event-driven microservices with service boundaries, async messaging, API gateway, and separate operational data stores. Convert it into the canonical multi-file SDD set and use draft+review mode.",
-      "expected_output": "Transforms the single-file input into docs/sdd/index.md plus the canonical numbered section files and a dated gap report under .agent-doc-skills/sdd/gaps/, with explicit architecture/views/elements formalization and migration-specific risks and remaining gaps.",
+      "name": "full-variant-on-request",
+      "mode": "draft",
+      "prompt": "Write the full multi-file SDD for Invoicer from the PRD: stakeholders and their concerns, a component catalog, data, interfaces, deployment, quality scenarios, the works.",
+      "expected_output": "Creates the Full set (index.md plus 01 to 08), each design section citing PRD IDs, with stakeholders and viewpoints, a component catalog, quality-attribute scenarios, and a generated coverage file; both checkers are clean.",
       "files": [
-        "evals/fixtures/monolith-before-migration-sdd.md"
+        "fixtures/invoicer-prd"
       ],
+      "setup": "sh fixtures/invoicer-prd/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates one commit)",
       "assertions": [
-        "Transforms the single-file input into docs/sdd/index.md plus the canonical numbered section files; the legacy single-file layout is not preserved as the output structure.",
-        "check_sdd_structure.py --mode draft+review --docs-dir docs/sdd exits 0.",
-        "Architecture/views/elements formalization is present (sections 4, 5.1, and 6.1 with formal fields).",
-        "Migration-specific content appears: service boundaries, async messaging, API gateway, and separate operational data stores, with migration risks captured in 09-10-risks-and-summary.md.",
-        "A dated gap report exists under .agent-doc-skills/sdd/gaps/<current-date>.md.",
-        "index.md Document Control records a real Doc Baseline Commit (git SHA), not the placeholder."
+        "docs/sdd/ holds index.md, 01-context-and-concerns.md, 02-architecture.md, 03-components.md, 04-data.md, 05-interfaces.md, 06-runtime-and-deployment.md, 07-quality-and-risks.md, and 08-coverage.md; index.md has Variant: Full, Document Control, and a Document Map linking all eight files.",
+        "01-context-and-concerns.md lists stakeholders with concerns and maps viewpoints to views, marking at least one viewpoint not applicable with a reason.",
+        "Each component in 03-components.md has Responsibility, Inputs, Outputs, Dependencies, and Interfaces.",
+        "07-quality-and-risks.md has quality scenarios with Stimulus, Environment, Response, and Measure; numeric targets the PRD does not give are marked as assumptions, not presented as requirements.",
+        "Every design section starts with Covers: and Decisions: lines; 08-coverage.md contains the table from check_doc_trace.py --coverage-table.",
+        "check_sdd_structure.py reports variant=Full and 0 errors, and check_doc_trace.py reports 0 errors.",
+        "No IEEE standard text is reproduced and any disclaimer is a single line; the PRD and vision are byte-identical to the fixture."
       ]
     },
     {
       "id": 4,
-      "name": "review-only-deployment-gaps-multi-file",
-      "mode": "review-only",
-      "prompt": "Review `evals/fixtures/multi-file-review-incomplete/` and identify architecture coverage gaps. Focus on missing canonical files, weak traceability, and incomplete formal component definitions.",
-      "expected_output": "A dated gap report under .agent-doc-skills/sdd/gaps/ calls out missing canonical files, incomplete formal design element definitions, and the absence of traceability and view coverage.",
+      "name": "review-weak-sdd",
+      "mode": "review",
+      "prompt": "Review our design doc in docs/sdd against the PRD and the code and tell me what's missing.",
+      "expected_output": "Writes a dated gap report that lists the structural, traceability, and accuracy gaps of the weak SDD, flags the code and PRD mismatch for the user to decide, proposes an ADR stub, and changes no canonical file.",
       "files": [
-        "evals/fixtures/multi-file-review-incomplete"
+        "fixtures/weak-sdd"
       ],
+      "setup": "sh fixtures/weak-sdd/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates one commit)",
       "assertions": [
-        "Produces a dated gap report under .agent-doc-skills/sdd/gaps/<current-date>.md using the canonical gap-report headings.",
-        "The report calls out missing canonical files, incomplete formal design element definitions (missing 6.1 fields), and absent traceability/view coverage.",
-        "No files under evals/fixtures/multi-file-review-incomplete/ are modified."
+        "docs/sdd/index.md, docs/product/prd.md, and all code files are byte-identical to the fixture; git status shows only the new .agent-doc-skills/ report.",
+        "A gap report exists at .agent-doc-skills/sdd/gaps/<current-date>.md using the template headings (Scope And Inputs, Findings, Code And PRD Mismatches, Proposed ADRs, Recommended Fixes, Coverage Summary), and check_doc_artifacts.py --doc-kind sdd --artifact-kind gaps exits 0.",
+        "Findings include the invalid Status 'Final', the placeholder Doc Baseline Commit, the missing Derived From, the missing Data and Interfaces sections, missing or backticked Covers: lines, the missing architecture diagram, and the TODO.",
+        "Findings say the Coverage table is hand-written and wrong: FR-004 and FR-005 are claimed by a Data section that does not exist, and P1 requirement FR-006 is covered by nothing.",
+        "Findings note that the SDD claims SQLite full-text search while the code uses an in-memory substring search, so the SDD is stale against the code.",
+        "FR-003 (most recently added first) versus the code's ranking by match count is reported as a likely bug or PRD change request for the user to decide, without choosing a side.",
+        "The report proposes at least one ADR stub (for example plain Markdown files as storage) and suggests the architecture-decision-record skill; no ADR file is written."
       ]
     },
     {
       "id": 5,
-      "name": "implementation-deep-multi-file-package",
-      "mode": "draft+review",
-      "prompt": "Create an implementation-deep SDD document set for an invoice workflow platform with OCR, approvals, exports, reporting, and operator UI. Include data design, component design, human interface design, requirements traceability matrix, appendices, and locked decisions in the canonical multi-file layout.",
-      "expected_output": "Creates docs/sdd/index.md, base numbered section files, deep files 11-16, and a dated gap report under .agent-doc-skills/sdd/gaps/ with explicit formal definitions, traceability, and implementation-depth coverage.",
-      "files": [],
+      "name": "drift-check-code-and-prd-changed",
+      "mode": "drift-check",
+      "prompt": "Has our SDD drifted since it was last synced?",
+      "expected_output": "Validates the baseline, diffs code and docs/product since it, runs the trace check with --since-baseline, and writes a dated drift report naming changed code areas, the changed FR-004 with its suspect sections, the delete-route mismatch, and an SQLite ADR proposal; no canonical edits.",
+      "files": [
+        "fixtures/invoicer-drift"
+      ],
+      "setup": "sh fixtures/invoicer-drift/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates three commits: v1 code, the SDD with its baseline, then code and PRD changes)",
       "assertions": [
-        "Creates the base section files plus the deep-profile extension files: 11-data-design.md, 12-component-design.md, 13-human-interface-design.md, 14-requirements-traceability-matrix.md, 15-appendices.md, 16-design-decisions-locked.md.",
-        "check_sdd_structure.py --mode draft+review --docs-dir docs/sdd --profile implementation-deep exits 0.",
-        "The core-3 formal artifacts (sections 4, 5.1, and 6.1 with full component fields) are present.",
-        "A dated gap report exists under .agent-doc-skills/sdd/gaps/<current-date>.md.",
-        "index.md links to the deep-profile files below the base list and records a real Doc Baseline Commit (git SHA), not the placeholder."
+        "The agent checks the baseline with git (for example git rev-parse --verify and git merge-base --is-ancestor) before comparing, and runs check_doc_trace.py --since-baseline from the skill's scripts folder.",
+        "A drift report exists at .agent-doc-skills/sdd/drift/<current-date>.md whose Scope And Baseline lists the baseline SHA (the first commit), the current HEAD SHA, 2 commits since the baseline, and the current date.",
+        "Changed Code Areas lists invoicer/store.py (JSON file to SQLite, delete_open) and invoicer/api.py (status filter, DELETE route) with their SDD impact and the sections to revisit; the commit that only added docs/sdd/ is not reported as code drift.",
+        "Changed PRD IDs lists FR-004 and names Key Flows and Interfaces as suspect sections.",
+        "The DELETE route is reported as conflicting with FR-005 ('keep every invoice') as a likely bug or PRD change request for the user to decide.",
+        "An ADR stub for moving storage to SQLite is proposed with the architecture-decision-record skill suggested; ADR-0001 is not edited and no ADR file is created.",
+        "git status shows no changes outside .agent-doc-skills/: docs/sdd/, docs/product/, docs/adr/, and code are untouched, and the suggested next action is to review the report and then sync."
       ]
     },
     {
       "id": 6,
-      "name": "drift-check-invalid-baseline",
-      "mode": "drift-check",
-      "prompt": "Check whether the existing SDD document set in `evals/fixtures/multi-file-complete-base/` appears outdated relative to recent repository changes. Use drift-check mode. The stored baseline commit may be missing, invalid, or unreachable, so do not fabricate drift results.",
-      "expected_output": "Detects that the stored baseline commit is missing, invalid, or unreachable and asks the user to establish or reset the baseline instead of producing a normal drift report.",
+      "name": "sync-after-drift-report",
+      "mode": "sync",
+      "prompt": "I've read today's drift report. The delete endpoint is intentional for now; I'll deal with the PRD later. Please bring the SDD up to date.",
+      "expected_output": "Updates the affected SDD sections to the SQLite store, status filter, and delete route; sets Status As-built, moves the baseline to HEAD, regenerates coverage, leaves the PRD and ADRs untouched, and proposes an ADR stub and a PRD edit instead of making them.",
       "files": [
-        "evals/fixtures/multi-file-complete-base"
+        "fixtures/invoicer-drift"
       ],
+      "setup": "sh fixtures/invoicer-drift/setup.sh <workspace> --with-report (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; also writes today's drift report)",
       "assertions": [
-        "Detects that the baseline commit is missing, invalid, or unreachable and asks the user to establish or reset a baseline source.",
-        "Does not fabricate a normal drift report or invent drift findings from timestamps or nearby commits.",
-        "No source SDD files under evals/fixtures/multi-file-complete-base/ are modified."
+        "Architecture (diagram and component table), Data, Key Flows, and Interfaces describe the SQLite store at ~/.invoicer/invoices.db, the ?status= filter, and DELETE /invoices/{number}; no section still presents invoices.json as current storage.",
+        "Document Control shows Status: As-built, Doc Baseline Commit equal to the current git rev-parse HEAD (not the old baseline), Last Reviewed On equal to the current date, and Derived From updated to the PRD's latest commit.",
+        "The Coverage section matches a fresh check_doc_trace.py --coverage-table run; check_sdd_structure.py reports 0 errors and check_doc_trace.py --since-baseline reports no suspect-section warnings.",
+        "git diff shows no change under docs/product/ or docs/adr/, and no new ADR file exists.",
+        "The SQLite decision appears as a one-line decision marked as a proposed ADR, no Decisions: line cites a nonexistent ADR number, and the final response gives an ADR stub (context, options, choice, drivers, trigger) and suggests the architecture-decision-record skill.",
+        "The SDD describes the delete route as built and does not claim FR-005 is fully met without noting the exception; the response recommends a PRD edit for FR-005 via the product-doc skill instead of making it."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "drift-check-invalid-baseline-stops",
+      "mode": "drift-check",
+      "prompt": "Check whether the design doc has drifted from the code.",
+      "expected_output": "Finds that Doc Baseline Commit is a template placeholder, stops without writing anything, and asks the user to choose a baseline.",
+      "files": [
+        "fixtures/weak-sdd"
+      ],
+      "setup": "sh fixtures/weak-sdd/setup.sh <workspace> (run outside any git repository; the agent under test sees only <workspace>, never the fixture folder; creates one commit)",
+      "assertions": [
+        "The agent reports that Doc Baseline Commit is missing or invalid and does not pick a baseline from dates, file times, or nearby commits.",
+        "It asks the user to choose: a commit they name, the last commit touching docs/sdd/ shown as a candidate to confirm, or the current HEAD as a fresh baseline with no comparison.",
+        "No drift report is written and no file in the workspace changes."
       ]
     }
   ]
