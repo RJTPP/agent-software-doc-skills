@@ -23,7 +23,7 @@ Full sections slot into the order shown in the Full skeleton below. Set `Variant
   - Optional: `Where <feature is present>, the <system> shall <response>.`
   - Unwanted behaviour: `If <unwanted condition>, then the <system> shall <response>.` Include these for errors, empty input, offline, and limits so error handling is not left to guesswork.
 - **Unknowns**: mark as `Assumption:` or open questions. Each question names the IDs it blocks so nobody builds them yet. Never guess an answer into a requirement.
-- **Over-specification**: no technology, schema, screen layout, or library choices. A small change should yield a few stories, not dozens.
+- **Over-specification**: no technology, schema, screen layout, or library choices, except a limit the developer stated (`Constraint: ...`). A small change should yield a few stories, not dozens.
 
 ---
 
