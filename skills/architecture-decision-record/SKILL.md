@@ -1,98 +1,119 @@
 ---
 name: architecture-decision-record
-description: Draft, review, and supersede Architecture Decision Records (ADRs) with explicit context, alternatives, consequences, and preserved decision history. Use for requests to document architectural decisions, review ADRs, replace an accepted decision, or assess whether a major design change, technology adoption/deprecation, or tradeoff merits an ADR.
+description: Records one architecture or technology decision per file as an Architecture Decision Record (ADR) under docs/adr/, with context, considered alternatives, consequences, and the PRD requirements that drove it; reviews existing ADRs and their index; and supersedes an accepted decision with a new record while leaving the old text intact. Use when someone asks for an ADR or decision record, wants to write down why a technical choice was made or what else was considered, asks to review or check existing ADRs, wants to replace, reverse, or revisit an accepted decision, asks whether a design change, technology adoption, or tradeoff deserves an ADR, or wants to record a decision a design doc proposed as an ADR stub. For product requirements, user stories, or scope use product-doc instead; for an overall design document, architecture overview, or data model use software-design-doc.
 license: MIT
 metadata:
   author: RJTPP
-  version: 0.1.0
+  version: 1.0.0
 ---
 
 # Architecture Decision Record
 
-Record one consequential decision per ADR. Keep evidence, unresolved questions, and decision status explicit.
+Record one consequential decision per ADR: the context, the choice, the alternatives that were considered, and the consequences. ADRs explain *why*; the SDD describes *how*, and links back here.
 
-## Resources
+## Ground Rules
 
-- Read [references/adr-template.md](references/adr-template.md) when drafting or superseding a record.
-- Read [references/gap-report-template.md](references/gap-report-template.md) when writing review findings.
-- Use [scripts/check_doc_artifacts.py](scripts/check_doc_artifacts.py) to check saved gap-report history.
+- **Outputs.** Write only `docs/adr/NNNN-kebab-title.md`, `docs/adr/index.md`, and dated reports at `.agent-doc-skills/adr/gaps/YYYY-MM-DD.md`. Custom locations must be relative paths inside the project; reject absolute paths, `..`, and symlinks that leave the project. Never write to `.git/` or CI configuration, and never build shell commands from user-supplied paths.
+- **Never edit sibling documents.** The SDD, PRD, vision, README, and code belong to other skills or to the developer. Recommend the exact edit (file, section, line) instead.
+- **Ask before recording an unrequested decision.** A request to create, update, review, or supersede an ADR authorizes those outputs. Otherwise, when a discussion reaches a decision that meets the triggers below, offer to record it and wait. Loading this skill is not consent, and exploring options is not deciding.
+- **Never invent** context, evidence, alternatives, reasons for rejection, drivers, or IDs. Mark unknowns; label alternatives you suggest as suggestions, not history.
+- **Only the user decides status.** The statuses are `Proposed`, `Accepted`, `Rejected`, and `Superseded`. New records are `Proposed` unless the user, or supplied decision evidence, clearly says the decision was accepted or rejected. Never infer either from code.
+- **The body is frozen once Accepted.** After that, only `Status`, `Superseded By`, and repairs of broken links may change. A changed decision gets a new record through `supersede`. Fix a typo in a frozen record only when the user asks for it and the meaning stays the same.
+- **Real dates.** Use `date +%F` for new records and reports. Keep a historical record's original date.
+- Follow [references/doc-tree-conventions.md](references/doc-tree-conventions.md) exactly for IDs, citation lines, statuses, and report paths.
 
-Resolve scripts from this skill's installation directory, not the project working directory. Script arguments refer to the project being documented.
+**ADR triggers:** two or more viable options; no existing standard to follow; impact on structure, quality attributes, dependencies, or interfaces; hard to reverse; or a significant divergence from the planned design.
 
-## When To Write
+## Modes
 
-- An explicit request to create, update, review, or supersede an ADR authorizes the corresponding outputs.
-- For a major design change without an ADR request, briefly suggest recording it and wait for the user's agreement before creating files. Loading this skill alone does not authorize an ADR.
-- Exploratory discussion is not an accepted decision. Explain what could be recorded without treating a recommendation as approval.
-- If no decision context or existing ADR is supplied or discoverable, ask for the minimum context needed. Otherwise proceed with documented assumptions; do not invent project facts, alternatives considered, or reasons for rejection.
-
-## Defaults And Modes
-
-- Mode: `draft+review`.
-- Canonical root: `docs/adr/`, with one `NNNN-short-title.md` per record and an `index.md`.
-- Artifact parent root: `.agent-doc-skills/`; gap reports go under `adr/gaps/YYYY-MM-DD.md`.
-- New record status: `Proposed`, unless the user explicitly confirms acceptance or supplied context clearly records an accepted decision.
-- Dates: use the actual current date in `YYYY-MM-DD` format for new records and reports. Preserve a historical record's original date.
-
-Resolve explicit mode keywords first, then natural-language intent, then the default:
-
-| Mode | Outputs |
+| Mode | Writes |
 | --- | --- |
-| `draft+review` | Create/update an ADR and index, then write a gap report. |
-| `draft-only` | Create/update an ADR and index; omit the gap report unless requested. |
-| `review-only` | Review existing records and index; write a gap report without changing canonical files. |
-| `supersede` | Create a replacement; complete reciprocal links and status updates once explicitly accepted, then write a gap report. |
+| `draft+review` (default) | A new or updated record, the index, then a gap report |
+| `draft-only` | A new or updated record and the index; no gap report unless asked |
+| `review-only` | A gap report; ADR files and the index stay byte-identical |
+| `supersede` | A replacement record; once it is accepted, reciprocal links, statuses, the index, and a gap report |
 
-Custom canonical and artifact roots must be relative directories inside the project repository. Reject absolute paths, parent traversal, symlinks escaping the project, and sensitive locations such as `.git/`. Read available conventions before choosing paths; preserve established ADR locations and formats unless the user requests migration.
+Resolve the mode in this order:
 
-## Record And Index Contract
+1. An explicit keyword: `draft+review`, `draft-only`, `review-only`, `supersede`.
+2. Intent: "write an ADR", "record why we chose X", "record the stub the SDD proposed" → `draft+review`; "just the ADR, no report" → `draft-only`; "review our ADRs", "is the index current" → `review-only`; "we changed our mind about ADR 7", "replace", "reverse" → `supersede`.
+3. Otherwise `draft+review`.
 
-For a new collection, use the ADR template with body metadata: `ID`, `Date`, `Status`, and optional `Supersedes` / `Superseded By` links. Do not introduce YAML document metadata or Git drift anchors.
+If no decision context or existing record is supplied or discoverable, ask for the minimum context. Otherwise proceed with stated assumptions.
 
-Require these sections in order: Context, Decision, Alternatives Considered, Consequences, Related Links. Alternatives must distinguish evidence of actual consideration from options suggested during review. Use a brief explanation when no alternatives were documented. Consequences should include benefits, costs/risks, and follow-up work when known.
+## Record Contract
 
-Use `# ADR NNNN: Title` and a lowercase kebab-case filename for new records. Inspect the full collection, choose one greater than the highest allocated numeric ID (start at `0001`, at least four digits), and never reuse a retired ID or overwrite an existing record. For established collections, preserve their numbering and filenames. If IDs conflict or the next ID is ambiguous, ask rather than renumbering history.
+Use [references/adr-template.md](references/adr-template.md) for new collections. In an established collection, keep its location, numbering, and filename style unless the user asks to migrate.
 
-Maintain an index table in numeric order with `ID | Title | Status | Date | Links`. Link the title to the record and include supersession links when applicable. Keep its metadata consistent with the records. Preserve an existing index's useful content and conventions. In review-only mode, report missing/stale index content instead of repairing it.
+- **Number.** Inspect the whole collection, including rejected and superseded records, and take one more than the highest number (start at `0001`, at least four digits). Never reuse a number or overwrite a record. If numbers conflict or the next one is unclear, ask.
+- **Title and metadata.** `# ADR NNNN: Title`, then bullets: `ID` (`ADR-NNNN`), `Date`, `Status`, and, only when active, `Supersedes` / `Superseded By` links. No YAML.
+- **Sections, in order:** Context, Decision, Alternatives Considered, Consequences, optional Confirmation, Related Links. Consequences cover benefits, costs and risks, and known follow-up work.
+- **Confirmation (optional).** How someone can check the decision is followed: a test, a lint rule, a review step. Include it only when the user or the context supplies one.
+- **Drivers.** Related Links has one `Drivers:` line with the PRD `FR-`/`NFR-` IDs the decision serves, as bare comma-separated IDs (backticks hide them from the trace check): `- Drivers: FR-004, NFR-002`. Cite only IDs defined in `docs/product/prd.md`. Without a PRD, or when no requirement drove the decision, write `- Drivers: none - <one-line reason>`.
+- **Design reference.** When an SDD exists, add a `- Design:` line linking the sections the decision shapes, with heading anchors (for example the Data section of `../sdd/index.md`). It records where the design stood at the time; do not keep it current later.
+- **Index.** `index.md` holds one table, `ID | Title | Status | Date | Links`, in numeric order; titles link to the records, and Links includes supersession links. Keep existing useful content.
 
-## Draft And Review
+## Draft
 
-1. Read the supplied decision, relevant repository context, existing ADRs/index, and any directly related SDD sections. Confirm which choice is proposed or accepted from evidence.
-2. Allocate an ID for a new record or identify the existing record to update. Draft concise context, decision, evidenced alternatives, consequences, and relative links. Mark unknowns explicitly.
-3. Update the index for authorized canonical changes. Preserve accepted decision text during lifecycle changes; a changed accepted decision needs a new ADR rather than silently rewriting its rationale. Explicit editorial corrections can update wording without changing the decision.
-4. Check required sections, status evidence, ID uniqueness, index accuracy, relative link targets, rationale, consequences, and active supersession relationships. These are review checks, not a claim of standards compliance.
-5. For draft+review or review-only, save findings using the gap-report workflow below, including a clear coverage summary when no gaps were found.
+1. **Read** the request, the PRD (requirement IDs and quality targets), the SDD sections involved, the existing records and index, and the code the decision touches.
+2. **From an SDD stub** (in a conversation or an SDD gap report): use its context, options, choice, and drivers, after checking that the IDs exist in the PRD. Ask about anything the stub leaves open rather than filling it in.
+3. **Write** the record from the template and the index row.
+4. **Check** (below) and fix every error.
+5. For `draft+review`, review the record and write the gap report.
 
-`review-only` may inspect one record or a collection. Review only the supplied scope and directly related records needed to check links; preserve source ADRs and the index byte-for-byte.
+## Supersede
 
-## Decision Lifecycle
+1. Identify the Accepted record being replaced. If the target is missing, ambiguous, or not Accepted, say so and ask.
+2. Draft the replacement with a new number. The old record being accepted does not make the replacement accepted.
+3. **Replacement still Proposed:** leave the old record exactly as it is, add no `Supersedes` line, name the intended predecessor in Related Links, add an index row, and explain what acceptance would change. A gap report is optional here.
+4. **User accepts the replacement:** set it `Accepted` and add a `- Supersedes:` link to the old record. In the old record, change only `Status` to `Superseded` and add a `- Superseded By:` link to the replacement (formats in the template); every other byte stays the same. Reuse an existing Proposed replacement instead of writing another.
+5. Update both index rows. Keep earlier links in a chain; never create self-links or cycles.
+6. **Check**, then write the gap report.
 
-Supported statuses are `Proposed`, `Accepted`, `Rejected`, and `Superseded`. Record acceptance or rejection only when the user or supplied decision evidence supports it. Do not infer acceptance from implementation alone.
+## Review
 
-For `supersede`:
+Cover the requested records plus the records they link to. Run the checks, then read for what they cannot see:
 
-1. Identify an existing Accepted record and the replacement decision. If the target is ambiguous, absent, or not Accepted, report the mismatch and ask for the intended target.
-2. Allocate a new ID and draft the replacement. Acceptance of the old decision does not imply acceptance of the replacement.
-3. If the replacement is still Proposed, leave the old record Accepted, do not add active supersession metadata, and identify the intended predecessor in Related Links. Update the index for the proposed record and explain what acceptance would change. A gap report is optional for this pending branch unless requested.
-4. Once the user explicitly accepts the replacement, set it Accepted with `Supersedes` linking to the old record. Change only the old record's Status to Superseded and add `Superseded By` linking to the new record; preserve its ID, date, and decision text.
-5. Reuse an already-created proposed replacement when completing acceptance instead of creating another record. Preserve older links in a supersession chain, avoid self-links/cycles, and verify both records and the index agree before reporting completion.
-6. Write a gap report for completed supersession. Report any unresolved history or rationale problems clearly.
+- Status without supporting evidence; a Decision that is really a proposal, or the reverse.
+- Weak context, unsupported rationale, missing alternatives, or consequences without costs.
+- Missing or dangling `Drivers:`, or drivers that do not match the Decision.
+- Accepted records whose body changed after acceptance. In a git repository, read `git log -p -- docs/adr/` for body edits after the commit that set `Status: Accepted`.
+- SDD sections that should cite the record: sections that describe the affected part or whose `Covers:` lists its drivers, but whose `Decisions:` line lacks the ADR ID; sections still citing a superseded record.
+- A stale index or inconsistent supersession.
 
-## SDD Relationships
+In `review-only`, report these; never repair them.
 
-ADRs work without an SDD. When one exists, link relevant rationale or locked-decision sections using valid relative paths and Markdown heading anchors. Recommend SDD updates in findings or the final response. Do not edit SDD files unless separately requested; an ADR request alone does not authorize an SDD update.
+## Gap Report
 
-## Gap Reports And Validation
+Write `.agent-doc-skills/adr/gaps/YYYY-MM-DD.md` from [references/gap-report-template.md](references/gap-report-template.md). On a repeat run the same day, append a new Review entry with the current time and timezone; never change earlier entries. Report missing evidence as a gap instead of filling it in. Confirm this run's entry exists, then run the artifact checker.
 
-- Write `.agent-doc-skills/adr/gaps/YYYY-MM-DD.md` (or the custom artifact parent root) using the gap-report template. Keep canonical ADRs separate from review artifacts.
-- Each review entry contains Scope and Inputs, Findings, Recommended Fixes, and Coverage Summary. Identify the reviewed ADRs, status/lifecycle evidence, prioritized fixes, and any unverified assumptions. Report missing evidence as a gap rather than filling it with invented history.
-- On repeat runs the same day, append a new review entry with a current timestamp and timezone. If a timestamp repeats, add an entry number. Preserve prior entries and reports on other dates.
-- Confirm the current run's dated file and new entry exist, then invoke the bundled checker from its real installation path:
+## Checks
+
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project.
 
 ```bash
+python3 <skill-dir>/scripts/check_adr_structure.py --root .
+python3 <skill-dir>/scripts/check_doc_trace.py --root .
 python3 <skill-dir>/scripts/check_doc_artifacts.py --artifact-root .agent-doc-skills --doc-kind adr --artifact-kind gaps
 ```
 
-Use the actual artifact parent root for custom locations. The checker verifies artifact existence, dated filenames, and readability; it does not validate ADR content or ensure the current run wrote a report. Review content and confirm the new entry separately. Treat a missing expected report as a failure even if older reports let the checker pass.
+- `check_adr_structure.py`: filenames, title and metadata, section order, the `Drivers:` line, supersession pairs, index rows, duplicate numbers, links, and leftover placeholders.
+- `check_doc_trace.py`: IDs in records that the PRD does not define, and SDD sections still citing a superseded record. After a supersession, `superseded-adr-cited` warnings are expected until the SDD changes; list them as recommended edits.
+- `check_doc_artifacts.py`: dated report filenames only; confirm yourself that this run wrote its entry.
+- All print failures only plus one summary line; add `--format json` for machine-readable output, and `--adr-dir` or `--product-dir` for custom locations. Fix every error in files you may edit; report the rest.
 
-Finish with record/report paths, the resulting status, unresolved questions, and any suggested SDD updates. This version has no ADR drift mode or dedicated structure validator.
+## Finish And Hand Off
+
+End with:
+
+- Record and report paths, the resulting status, drivers, assumptions, and open questions.
+- Checker summary lines.
+- After acceptance or supersession, the exact SDD edits, as recommendations for the `software-design-doc` skill, if installed: each section whose `Decisions:` line should add `ADR-NNNN` or replace the old ID, and the `Decisions And Risks` bullet to add or relink. For a Proposed record, say which lines would change once it is accepted.
+- Requirement problems found on the way (a driver with no measurable target, a decision that no requirement explains), as recommendations for the `product-doc` skill, if installed.
+
+## Resources
+
+- [references/adr-template.md](references/adr-template.md): record and index skeletons with writing rules.
+- [references/gap-report-template.md](references/gap-report-template.md): gap report layout.
+- [references/doc-tree-conventions.md](references/doc-tree-conventions.md): shared ID, citation, status, and safety rules.
+- [scripts/check_adr_structure.py](scripts/check_adr_structure.py), [scripts/check_doc_trace.py](scripts/check_doc_trace.py), [scripts/check_doc_artifacts.py](scripts/check_doc_artifacts.py): bundled checkers.

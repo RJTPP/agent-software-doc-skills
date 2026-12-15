@@ -1,8 +1,6 @@
 # ADR 0007: Deliver Webhooks Synchronously
 
-## Metadata
-
-- ID: 0007
+- ID: ADR-0007
 - Date: 2026-01-15
 - Status: Accepted
 
@@ -28,4 +26,5 @@ creation, and operators must resolve ambiguous delivery failures manually.
 
 ## Related Links
 
-- [SDD webhook rationale](../sdd/07-08-traceability-and-rationale.md#81-key-decisions)
+- Drivers: none - no PRD exists for the invoice platform
+- Design: [Key Flows](../sdd/index.md#key-flows), [Interfaces](../sdd/index.md#interfaces)
