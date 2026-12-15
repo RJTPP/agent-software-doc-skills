@@ -2,9 +2,7 @@
 # Copy Reference: count_text_size.py
 # Version: 1.2.0
 # Synced-On: 2026-03-04
-# NOTE: This file is intentionally duplicated in:
-# - scripts/count_text_size.py
-# - skills/software-design-doc/scripts/count_text_size.py
+# NOTE: Repository tool only; not duplicated into any skill.
 """Count file text size metrics with optional Markdown section breakdown."""
 
 from __future__ import annotations

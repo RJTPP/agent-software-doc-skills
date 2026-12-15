@@ -23,12 +23,6 @@
         "skills/software-design-doc/scripts/check_doc_artifacts.py",
         "skills/architecture-decision-record/scripts/check_doc_artifacts.py"
       ]
-    },
-    {
-      "source": "scripts/count_text_size.py",
-      "destinations": [
-        "skills/software-design-doc/scripts/count_text_size.py"
-      ]
     }
   ]
 }

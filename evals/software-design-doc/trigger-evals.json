@@ -1,0 +1,22 @@
+[
+  {"query": "our PRD for the invoicing service is signed off (docs/product/prd.md). before anyone writes code i want a design doc that says how we'll build it and which parts cover which FRs", "should_trigger": true},
+  {"query": "I inherited this Flask repo with zero docs. Can you go through the code and write up how it's actually put together - components, data, the API - so the next person isn't lost?", "should_trigger": true},
+  {"query": "We're adding offline sync to our note-taking app next sprint. Need a tech spec first: components, data model, API contracts, and how conflicts are handled.", "should_trigger": true},
+  {"query": "Can you review docs/sdd/index.md? My lead says it's thin. Tell me what's missing or weak, but don't change it yet.", "should_trigger": true},
+  {"query": "we swapped the JSON file storage for sqlite last week and added a couple of endpoints. is docs/sdd still accurate or has it drifted?", "should_trigger": true},
+  {"query": "What changed in the code and the PRD since our design doc's baseline commit? I need to know which sections are stale before the architecture review on Thursday.", "should_trigger": true},
+  {"query": "ok the feature's merged. please update the design doc so it describes what we actually built, not what we planned", "should_trigger": true},
+  {"query": "Write a full multi-file software design description for the scheduling service: stakeholders and their concerns, component catalog, deployment, and quality scenarios.", "should_trigger": true},
+  {"query": "Which requirements in our PRD does the design not cover yet? Generate the coverage table and tell me which sections need Covers lines.", "should_trigger": true},
+  {"query": "I read today's drift report under .agent-doc-skills/sdd/drift. Looks right, go ahead and sync the SDD to as-built and move the baseline.", "should_trigger": true},
+  {"query": "Write a PRD for the first release of my habit tracker - user stories, acceptance criteria, what's out of scope.", "should_trigger": false},
+  {"query": "We picked Kafka over RabbitMQ for the event bus last month. Write that up as a decision record with the alternatives we considered.", "should_trigger": false},
+  {"query": "write a README for this repo: what it does, how to install it, a quick usage example", "should_trigger": false},
+  {"query": "Review this pull request for bugs before I merge it: it changes the invoice total rounding in billing/totals.py.", "should_trigger": false},
+  {"query": "Draw an ER diagram for my Postgres schema - the tables are users, invoices, line_items, payments.", "should_trigger": false},
+  {"query": "Help me figure out who my note-taking app is really for and what it should never do. I keep adding features and losing focus.", "should_trigger": false},
+  {"query": "Generate OpenAPI documentation for the routes in api/routes.py so the frontend team can use Swagger UI.", "should_trigger": false},
+  {"query": "Refactor the storage module to use SQLite instead of a JSON file, and keep the tests passing.", "should_trigger": false},
+  {"query": "Our PRD changed: FR-004 now filters invoices by status. Update the PRD's acceptance criteria and retire the old wording properly.", "should_trigger": false},
+  {"query": "For a system design interview tomorrow, walk me through how you'd design a URL shortener that handles 10k writes per second.", "should_trigger": false}
+]
