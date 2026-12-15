@@ -91,7 +91,7 @@ Runs after the user has reviewed a drift report or asks to bring the SDD up to d
 
 ## Checks
 
-Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Write the script path out in full in each command instead of storing it in a shell variable, which many permission setups refuse.
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Never use `S=<skill-dir>/scripts; python3 $S/...`: permission checks refuse the variable and the whole command is lost. Write files with the file-writing tool first, then run each checker as its own command with the full path.
 
 ```bash
 python3 <skill-dir>/scripts/check_sdd_structure.py --root .

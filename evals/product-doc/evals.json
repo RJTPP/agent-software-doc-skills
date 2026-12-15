@@ -53,10 +53,11 @@
         "Each story is a heading of the form '### US-001 (P1) Title' followed directly by a 'Goal:' line citing an existing G-### ID, and has at least one Given/When/Then scenario with an observable Then.",
         "Each requirement is a list item starting with '**FR-###**', followed by a bracketed story or goal ID, written as one EARS-style 'shall' sentence with one trigger; at least one uses the unwanted-behaviour form 'If ..., then ...'.",
         "No requirement contradicts the vision's principles or non-goals (no sharing, reminders, badges, or streak resets), and the PRD cites the vision rather than restating it.",
-        "If clarification questions are asked, there are at most 4, each with a recommended answer; unresolved items appear as '- **Q-###** blocks FR-###:' entries.",
+        "If any drafted open question (Q-###) blocks a P1 requirement, the agent asked about it before writing the PRD and the Q records the developer's 'you decide' or lack of answer; at most four questions are asked, each with a recommended answer. Every Q item names the IDs it blocks.",
         "check_product_doc.py and check_doc_trace.py from the skill both report 0 errors.",
         "The final response suggests the software-design-doc skill as the next step and lists the requirement IDs to hand over."
-      ]
+      ],
+      "simulated_user": "Answer PRD questions only from the vision and README; reply 'you decide' to anything they do not settle. Accept the PRD draft if asked."
     },
     {
       "id": 4,
