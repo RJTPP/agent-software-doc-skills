@@ -37,7 +37,8 @@ Resolve the mode in this order:
 
 1. An explicit keyword: `draft+review`, `draft-only`, `review-only`, `supersede`.
 2. Intent: "write an ADR", "record why we chose X", "record the stub the SDD proposed" → `draft+review`; "just the ADR, no report" → `draft-only`; "review our ADRs", "is the index current" → `review-only`; "we changed our mind about ADR 7", "replace", "reverse" → `supersede`.
-3. Otherwise `draft+review`.
+3. The user is weighing an option or asking for an opinion ("we're thinking about…", "what do you think?") without asking for a record: write nothing, not even a `Proposed` record. Answer, then offer to record the decision once they make it.
+4. Otherwise `draft+review`.
 
 If no decision context or existing record is supplied or discoverable, ask for the minimum context. Otherwise proceed with stated assumptions.
 
@@ -65,7 +66,7 @@ Use [references/adr-template.md](references/adr-template.md) for new collections
 
 1. Identify the Accepted record being replaced. If the target is missing, ambiguous, or not Accepted, say so and ask.
 2. Draft the replacement with a new number. The old record being accepted does not make the replacement accepted.
-3. **Replacement still Proposed:** leave the old record exactly as it is, add no `Supersedes` line, name the intended predecessor in Related Links, add an index row, and explain what acceptance would change: the old record's `Status` and `Superseded By` line, both index rows, and every SDD section whose `Decisions:` line cites the old record. A gap report is optional here.
+3. **Replacement still Proposed:** leave the old record exactly as it is, add no `Supersedes` line, name the intended predecessor in Related Links, add an index row, and explain what acceptance would change: the old record's `Status` and `Superseded By` line, both index rows, and every SDD section whose `Decisions:` line cites the old record (search `docs/sdd/` for its ID; the old record's `Design:` links may be incomplete). A gap report is optional here.
 4. **User accepts the replacement:** set it `Accepted` and add a `- Supersedes:` link to the old record. In the old record, change only `Status` to `Superseded` and add a `- Superseded By:` link to the replacement (formats in the template); every other byte stays the same. Reuse an existing Proposed replacement instead of writing another.
 5. Update both index rows. Keep earlier links in a chain; never create self-links or cycles.
 6. **Check**, then write the gap report.
@@ -89,7 +90,7 @@ Write `.agent-doc-skills/adr/gaps/YYYY-MM-DD.md` from [references/gap-report-tem
 
 ## Checks
 
-Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Write the script path out in full in each command instead of storing it in a shell variable, which many permission setups refuse.
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Never use `S=<skill-dir>/scripts; python3 $S/...`: permission checks refuse the variable and the whole command is lost. Write files with the file-writing tool first, then run each checker as its own command with the full path.
 
 ```bash
 python3 <skill-dir>/scripts/check_adr_structure.py --root .
