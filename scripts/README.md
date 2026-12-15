@@ -17,11 +17,7 @@ python3 scripts/count_text_size.py --glob "**/*.md"
 python3 scripts/count_text_size.py --version
 ```
 
-Skill-local duplicate:
-
-```bash
-python3 skills/software-design-doc/scripts/count_text_size.py --version
-```
+Repository tool only; no skill bundles a copy.
 
 ## `check_doc_artifacts.py`
 
@@ -79,10 +75,10 @@ Examples:
 
 ```bash
 # One-off explicit source/destination(s)
-python3 scripts/sync_duplicated_scripts.py --src scripts/count_text_size.py --dst skills/software-design-doc/scripts/count_text_size.py
+python3 scripts/sync_duplicated_scripts.py --src scripts/check_doc_trace.py --dst skills/software-design-doc/scripts/check_doc_trace.py
 
 # One-off drift check
-python3 scripts/sync_duplicated_scripts.py --src scripts/count_text_size.py --dst skills/software-design-doc/scripts/count_text_size.py --check --verify-hash
+python3 scripts/sync_duplicated_scripts.py --src scripts/check_doc_trace.py --dst skills/software-design-doc/scripts/check_doc_trace.py --check --verify-hash
 ```
 
 JSON map mode:
@@ -97,8 +93,8 @@ Map format (array or `{ "entries": [...] }`):
 ```json
 [
   {
-    "source": "scripts/count_text_size.py",
-    "destinations": ["skills/software-design-doc/scripts/count_text_size.py"]
+    "source": "scripts/check_doc_trace.py",
+    "destinations": ["skills/software-design-doc/scripts/check_doc_trace.py"]
   }
 ]
 ```
