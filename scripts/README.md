@@ -56,6 +56,17 @@ evals outside the installed folder.
 python3 scripts/check_skill_frontmatter.py
 ```
 
+## `run_trigger_evals.py`
+
+Repository-only. Installs all skills into a temporary project and checks, with the Claude
+Code CLI, that each query in `evals/<skill>/trigger-evals.json` triggers the right skill or
+none. Uses model calls from your account; run it after changing a skill description.
+
+```bash
+python3 scripts/run_trigger_evals.py --model sonnet
+python3 scripts/run_trigger_evals.py --skill product-doc --model opus
+```
+
 ## Shared files
 
 Canonical copies live in `scripts/` and `shared/`; `scripts/sync-map.json` lists where each
