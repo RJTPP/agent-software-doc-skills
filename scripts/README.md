@@ -33,12 +33,42 @@ python3 scripts/check_doc_artifacts.py --artifact-root .agent-doc-skills --doc-k
 python3 scripts/check_doc_artifacts.py --artifact-root .agent-doc-skills --doc-kind adr --artifact-kind gaps
 ```
 
-The canonical script is duplicated in the SDD and ADR skills so installed skills
-remain self-contained. Sync and verify both destinations together:
+The canonical script is duplicated into the skills listed in `sync-map.json`.
+
+## `check_doc_trace.py`
+
+Check IDs and citations across a project's vision, PRD, SDD, and ADRs, following
+`shared/doc-tree-conventions.md`. Prints failures only, then one summary line.
 
 ```bash
-python3 scripts/sync_duplicated_scripts.py --src scripts/check_doc_artifacts.py --dst skills/software-design-doc/scripts/check_doc_artifacts.py --dst skills/architecture-decision-record/scripts/check_doc_artifacts.py
-python3 scripts/sync_duplicated_scripts.py --src scripts/check_doc_artifacts.py --dst skills/software-design-doc/scripts/check_doc_artifacts.py --dst skills/architecture-decision-record/scripts/check_doc_artifacts.py --check --verify-hash
+python3 scripts/check_doc_trace.py --root path/to/project
+python3 scripts/check_doc_trace.py --root path/to/project --since-baseline      # suspect SDD sections
+python3 scripts/check_doc_trace.py --root path/to/project --tests "tests/**/*.py"  # P1 requirements without a named test
+python3 scripts/check_doc_trace.py --root path/to/project --coverage-table       # Markdown coverage table
+python3 scripts/check_doc_trace.py --root path/to/project --format json
+```
+
+Exit codes: 0 clean (warnings allowed unless `--strict`), 1 errors, 2 bad arguments.
+
+## `check_skill_frontmatter.py`
+
+Repository-only check that every `skills/*/SKILL.md` has valid frontmatter, stays under
+500 body lines, links only to files that exist, ships `agents/openai.yaml`, and keeps
+evals outside the installed folder.
+
+```bash
+python3 scripts/check_skill_frontmatter.py
+```
+
+## Shared files
+
+Canonical copies live in `scripts/` and `shared/`; `scripts/sync-map.json` lists where each
+is duplicated so installed skills stay self-contained. After changing a shared file, update
+its `Version`/`Synced-On` header (scripts), then:
+
+```bash
+python3 scripts/sync_duplicated_scripts.py --map scripts/sync-map.json
+python3 scripts/sync_duplicated_scripts.py --map scripts/sync-map.json --check
 ```
 
 ## `sync_duplicated_scripts.py`

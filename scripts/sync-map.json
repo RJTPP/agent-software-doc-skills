@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "source": "shared/doc-tree-conventions.md",
+      "destinations": [
+        "skills/software-design-doc/references/doc-tree-conventions.md",
+        "skills/architecture-decision-record/references/doc-tree-conventions.md"
+      ]
+    },
+    {
+      "source": "scripts/check_doc_trace.py",
+      "destinations": [
+        "skills/software-design-doc/scripts/check_doc_trace.py",
+        "skills/architecture-decision-record/scripts/check_doc_trace.py"
+      ]
+    },
+    {
+      "source": "scripts/check_doc_artifacts.py",
+      "destinations": [
+        "skills/software-design-doc/scripts/check_doc_artifacts.py",
+        "skills/architecture-decision-record/scripts/check_doc_artifacts.py"
+      ]
+    },
+    {
+      "source": "scripts/count_text_size.py",
+      "destinations": [
+        "skills/software-design-doc/scripts/count_text_size.py"
+      ]
+    }
+  ]
+}

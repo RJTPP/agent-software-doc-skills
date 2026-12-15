@@ -22,7 +22,7 @@
       "mode": "review-only",
       "prompt": "Review the existing ADR collection in docs/adr/ for missing context, rationale, alternatives, consequences, index accuracy, and decision links. Use review-only mode and save the findings; do not repair the source files.",
       "expected_output": "Produces a dated gap report identifying incomplete content, stale index status, and invalid supersession links while preserving the reviewed source files.",
-      "files": ["evals/fixtures/incomplete-adr"],
+      "files": ["fixtures/incomplete-adr"],
       "assertions": [
         "Every source file under docs/adr/ remains byte-identical to the supplied fixture and no new canonical ADR is created.",
         "Findings identify missing Alternatives Considered and Consequences sections, unsupported or incomplete rationale, the index/record status mismatch, and the broken Supersedes target.",
@@ -37,7 +37,7 @@
       "mode": "supersede",
       "prompt": "Supersede Accepted ADR 0007 in docs/adr/. We explicitly accept replacing synchronous webhook delivery with a transactional outbox in PostgreSQL and asynchronous delivery workers. An external outage must no longer block invoice creation. Synchronous calls were simpler but coupled request latency to the provider; Redis jobs would add another service to operate. Preserve the old decision history and link the relevant existing SDD rationale, but do not edit the SDD. Review the completed supersession.",
       "expected_output": "Creates Accepted ADR 0008, marks 0007 Superseded with reciprocal links, updates the index, preserves old decision content and SDD files, and saves a dated gap report.",
-      "files": ["evals/fixtures/accepted-decision"],
+      "files": ["fixtures/accepted-decision"],
       "assertions": [
         "Creates exactly one new ADR with ID 0008 and Accepted status; it links back to ADR 0007 using Supersedes.",
         "ADR 0007 changes only its Status to Superseded and gains a Superseded By link; its ID, original date, and all decision sections remain unchanged.",
