@@ -17,7 +17,7 @@ Write the SDD that says how the system is built: a plan that cites the PRD befor
 - **Never edit sibling documents.** The vision, PRD, ADRs, README, and code belong to other skills or to the developer. Recommend the exact edit (file, section, line) instead. Never write ADR files and never cite an ADR number that has no file; propose ADR stubs in the response or report.
 - **The SDD follows the code; the PRD is the contract.** When code and PRD disagree, describe what the code does and report the mismatch as "likely bug or PRD change request — user decides".
 - **Never invent** requirements, components, metrics, decisions, or alternatives. Mark unknowns `Assumption:`.
-- **Real values.** Dates from `date +%F`. `Doc Baseline Commit` from `git rev-parse HEAD`; without git, write `unavailable (no git repository)`, never a made-up SHA.
+- **Real values.** Dates from `date +%F`, and report entry times from `date +"%H:%M:%S %Z"` run just before writing them. `Doc Baseline Commit` from `git rev-parse HEAD`; without git, write `unavailable (no git repository)`, never a made-up SHA.
 - **Status** runs `Draft` → `Accepted` (only when the user accepts the plan) → `As-built` (set by `sync`, or when the user confirms a from-code draft matches the code). Never infer acceptance.
 - **Original wording.** IEEE 1016 is a conceptual inspiration only; follow [references/copyright-safety.md](references/copyright-safety.md).
 - Follow [references/doc-tree-conventions.md](references/doc-tree-conventions.md) exactly for IDs, citation lines, statuses, and report paths.
@@ -75,7 +75,7 @@ Never edits canonical documents. Scope is what changed since the baseline, not a
 1. **Validate the baseline.** Read `Doc Baseline Commit` from `docs/sdd/index.md`, then run `git rev-parse --verify "<sha>^{commit}"` and `git merge-base --is-ancestor <sha> HEAD`. If the value is missing, `unavailable`, unknown, or not an ancestor of `HEAD`, stop, write nothing, and ask the user to choose: a commit they name, the last commit that touched `docs/sdd/` (show it as a candidate; they confirm), or the current `HEAD` as a fresh baseline with no comparison. Never guess from dates or nearby commits.
 2. **Collect changes.** `git log --oneline <sha>..HEAD`; `git diff --stat <sha>..HEAD -- . ':(exclude)docs/sdd' ':(exclude).agent-doc-skills'` for code; `git diff <sha>..HEAD -- docs/product/` for product documents; `git status --short` for uncommitted work, reported separately. Read targeted diffs of changed files and only the neighbouring code needed to understand them.
 3. **Find suspect sections.** Run the trace check with `--since-baseline`: it marks every section whose `Covers:` cites a requirement whose definition changed since the baseline. It only sees edits to a requirement's own line, so also read the `docs/product/` diff for changed stories, scenarios, or tables, and note requirements added since then that no section covers.
-4. **Map and classify.** For each changed code area, name its SDD impact (architecture, component, interface, data, runtime, dependency, quality, risk, or none) and the sections to revisit, using component names and `Code:` paths. Record code and PRD mismatches and decisions that meet the ADR triggers.
+4. **Map and classify.** For each changed code area, name its SDD impact (architecture, component, interface, data, runtime, dependency, quality, risk, or none) and the sections to revisit, using component names and `Code:` paths. Record code and PRD mismatches, each quoting the words of the requirement the code breaks, and list behaviour no requirement mentions separately. Record decisions that meet the ADR triggers.
 5. **Write** the drift report from [references/report-templates.md](references/report-templates.md), then run the artifact checker with `--artifact-kind drift`.
 
 ## Sync
@@ -83,8 +83,8 @@ Never edits canonical documents. Scope is what changed since the baseline, not a
 Runs after the user has reviewed a drift report or asks to bring the SDD up to date; that request is the go-ahead.
 
 1. **Start from the drift report** for the current baseline. If there is none, run drift-check steps 1 to 5 first. If there are uncommitted code changes, ask whether to commit them first.
-2. **Edit affected sections to match the code**: components, flows, data, interfaces, diagrams, and their `Covers:` and `Decisions:` lines. Add requirements the code now realizes; remove ones it no longer realizes, or contradicts even in part, so the coverage table shows them missing. Remove `Planned:` marks for work that is now built.
-3. **Do not resolve mismatches in the SDD.** The SDD describes the code; list each code and PRD mismatch in the response as a likely bug or PRD change request for the user. Never edit the PRD, vision, or ADRs.
+2. **Edit affected sections to match the code**: components, flows, data, interfaces, diagrams, and their `Covers:` and `Decisions:` lines. Add requirements the code now realizes; remove ones it no longer realizes, or contradicts even in part, so the coverage table shows them missing. Before removing one, quote the words of the requirement that the code breaks; behaviour the requirement does not mention is not a contradiction, so keep the ID and report that behaviour as missing from the PRD. Remove `Planned:` marks for work that is now built.
+3. **Do not resolve mismatches in the SDD.** The SDD describes the code; list each code and PRD mismatch in the response as a likely bug or PRD change request for the user, and make sure the drift report has it too. Never mention "the response" or "the hand-off" inside a document; link the report or leave the pointer out. Never edit the PRD, vision, or ADRs.
 4. **New decisions.** For a change that meets the ADR triggers, write the one-line decision with `(ADR proposed)` and a short inline reason, keep it off the `Decisions:` lines until the ADR exists, and propose the stub in the response with every field listed under Finish And Hand Off.
 5. **Document Control.** `Status: As-built`; `Doc Baseline Commit` set to the current `git rev-parse HEAD`; `Last Reviewed On` today; `Derived From` updated to the PRD's current commit.
 6. **Coverage last**, then check. The trace check with `--since-baseline` should now report no suspect sections.
@@ -114,7 +114,7 @@ End with:
 - Checker summary lines.
 - Proposed ADR stubs, one per decision: title, context in one line, options seen, the choice, drivers (`FR-`/`NFR-` IDs), and the trigger it meets. Suggest recording them with the `architecture-decision-record` skill, if installed.
 - PRD issues as recommendations for the `product-doc` skill, if installed: code and PRD mismatches, missing NFR targets, requirements that cannot be designed as written, P1 requirements nothing covers.
-- The next step: after `draft`, review the plan and accept it before building; after `drift-check`, review the report and ask for a sync; after `sync`, commit the SDD so its baseline and content land together.
+- The next step: after `draft`, review the plan and accept it before building, then ask for a sync once the build is done; after `drift-check`, review the report and ask for a sync; after `sync`, commit the SDD so its baseline and content land together.
 
 ## Resources
 
