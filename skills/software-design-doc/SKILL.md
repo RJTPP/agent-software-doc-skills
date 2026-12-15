@@ -50,10 +50,10 @@ Every design section (every `##` except Document Map and Coverage) starts with a
 
 ## Draft
 
-1. **Read** the PRD and vision (requirement IDs, priorities, NFR targets, technical questions), existing ADRs, any existing SDD, and the code: README, manifests, entry points, modules, routes, schemas, configuration, tests. From code, describe what exists, not what should exist.
+1. **Read** the PRD and vision (requirement IDs, priorities, NFR targets, technical questions), existing ADRs, any existing SDD, the README (even when nothing is built yet; its stack and constraints are design input), and the code: manifests, entry points, modules, routes, schemas, configuration, tests. From code, describe what exists, not what should exist.
 2. **Find concerns.** List who needs answers from the design and what they need; choose views with [references/viewpoints-and-quality.md](references/viewpoints-and-quality.md). In Full, record them in `01-context-and-concerns.md`.
 3. **Write** from the template. `Covers:` lists the requirements a section realizes (planned, or implemented when drafting from code). Every P1 requirement should be covered by some section; list any you cannot place as open questions. Do not decide a PRD open question (`Q-`) in the design: design around it, mark the affected part `Assumption:`, and name the question.
-4. **Decisions.** With ADRs, each decision is one line linking its ADR and cited on the `Decisions:` lines. Without ADRs, write the decision, the main alternative, and the reason in two or three lines. A choice that meets the ADR triggers in the conventions and has no ADR gets a proposed ADR stub in your response.
+4. **Decisions.** With ADRs, each decision is one line linking its ADR and cited on the `Decisions:` lines. Without ADRs, write the decision, the main alternative, and the reason in two or three lines; when drafting from code, prefix any alternative or reason that the code and README do not state with `Assumption:`. A choice that meets the ADR triggers in the conventions and has no ADR gets a proposed ADR stub in your response.
 5. **Document Control.** New SDD: `Status: Draft`, `Doc Baseline Commit` from `HEAD`, `Last Reviewed On` today, `Derived From` naming the PRD and `git log -1 --format=%h -- docs/product/prd.md` (or its `Last Changed` date). Drafted from code: keep `Draft` and ask the user to confirm the description matches; set `As-built` only after they do. An SDD in an older layout (for example numbered section files from a previous version of this skill): move its still-correct content into the Lite or Full shape and delete the old files, rather than keeping both. Updating an existing SDD: keep the baseline (only `sync` moves it), update `Last Reviewed On`, mark design for unbuilt work `Planned:`, and set `Status: Draft` if the user must re-accept the change.
 6. **Coverage last.** Run the trace check with `--coverage-table` and paste the table into the Coverage section; never edit it by hand.
 7. **Check** (below) and fix every error.
@@ -83,15 +83,15 @@ Never edits canonical documents. Scope is what changed since the baseline, not a
 Runs after the user has reviewed a drift report or asks to bring the SDD up to date; that request is the go-ahead.
 
 1. **Start from the drift report** for the current baseline. If there is none, run drift-check steps 1 to 5 first. If there are uncommitted code changes, ask whether to commit them first.
-2. **Edit affected sections to match the code**: components, flows, data, interfaces, diagrams, and their `Covers:` and `Decisions:` lines. Add requirements the code now realizes; remove ones it no longer realizes so the coverage table shows them missing. Remove `Planned:` marks for work that is now built.
+2. **Edit affected sections to match the code**: components, flows, data, interfaces, diagrams, and their `Covers:` and `Decisions:` lines. Add requirements the code now realizes; remove ones it no longer realizes, or contradicts even in part, so the coverage table shows them missing. Remove `Planned:` marks for work that is now built.
 3. **Do not resolve mismatches in the SDD.** The SDD describes the code; list each code and PRD mismatch in the response as a likely bug or PRD change request for the user. Never edit the PRD, vision, or ADRs.
-4. **New decisions.** For a change that meets the ADR triggers, write the one-line decision with `(ADR proposed)` and a short inline reason, keep it off the `Decisions:` lines until the ADR exists, and propose the stub in the response.
+4. **New decisions.** For a change that meets the ADR triggers, write the one-line decision with `(ADR proposed)` and a short inline reason, keep it off the `Decisions:` lines until the ADR exists, and propose the stub in the response with every field listed under Finish And Hand Off.
 5. **Document Control.** `Status: As-built`; `Doc Baseline Commit` set to the current `git rev-parse HEAD`; `Last Reviewed On` today; `Derived From` updated to the PRD's current commit.
 6. **Coverage last**, then check. The trace check with `--since-baseline` should now report no suspect sections.
 
 ## Checks
 
-Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project.
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Write the script path out in full in each command instead of storing it in a shell variable, which many permission setups refuse.
 
 ```bash
 python3 <skill-dir>/scripts/check_sdd_structure.py --root .

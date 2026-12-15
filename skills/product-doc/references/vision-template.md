@@ -23,7 +23,7 @@ Rules while filling:
 
 ## Why It Exists
 
-<The problem as one concrete story from the user's side: the moment existing options failed. Two to four sentences. Name what users would go back to if this vanished.>
+<The problem as one concrete story from the user's side: the moment existing options failed. Two to four sentences. Name what users would go back to if this vanished; mark it `Assumption:` unless the developer said it.>
 
 ## For Whom, And Not For Whom
 

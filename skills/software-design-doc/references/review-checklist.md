@@ -15,6 +15,7 @@ Used by `review` mode. Run the checkers first, then work through these questions
 - Every P1 requirement is covered by at least one section; uncovered P2 and P3 requirements are listed.
 - Coverage matches a fresh `check_doc_trace.py --coverage-table` run (it is never hand-edited).
 - No section cites a retired requirement or a superseded ADR.
+- Trace the PRD's acceptance examples through the code or design before claiming one passes; cite the exact lines you checked.
 - Sections without a PRD say requirements are unknown instead of inventing them.
 
 ## Design Content

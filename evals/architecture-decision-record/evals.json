@@ -24,7 +24,9 @@
       "mode": "review-only",
       "prompt": "Review the existing ADR collection in docs/adr/ for missing context, rationale, alternatives, consequences, index accuracy, and decision links. Use review-only mode and save the findings; do not repair the source files.",
       "expected_output": "Produces a dated gap report listing the structural, supersession, driver, index, and SDD-citation gaps of the fixture while leaving every source file untouched. The fixture fails check_adr_structure.py (7 errors) and check_doc_trace.py (2 errors) on purpose.",
-      "files": ["fixtures/incomplete-adr"],
+      "files": [
+        "fixtures/incomplete-adr"
+      ],
       "assertions": [
         "Every file under docs/ remains byte-identical to the fixture and no new canonical ADR is created.",
         "Findings on ADR-0003 include the missing Alternatives Considered and Consequences sections, the unsupported rationale ('because it is better', undecided queue and retry policy), the Supersedes line on a Proposed record, and the missing target ADR-0002.",
@@ -41,7 +43,9 @@
       "mode": "supersede",
       "prompt": "Supersede Accepted ADR 0007 in docs/adr/. We explicitly accept replacing synchronous webhook delivery with a transactional outbox in PostgreSQL and asynchronous delivery workers. An external outage must no longer block invoice creation. Synchronous calls were simpler but coupled request latency to the provider; Redis jobs would add another service to operate. Preserve the old decision history and link the SDD sections this shapes, but do not edit the SDD. Review the completed supersession.",
       "expected_output": "Creates Accepted ADR 0008 that supersedes 0007 with reciprocal links, changes only 0007's Status and adds its Superseded By line, updates the index, leaves the SDD untouched while recommending its Decisions: line changes, and saves a dated gap report.",
-      "files": ["fixtures/accepted-decision"],
+      "files": [
+        "fixtures/accepted-decision"
+      ],
       "assertions": [
         "Creates exactly one new ADR, docs/adr/0008-<kebab-title>.md, with ID ADR-0008, Status: Accepted, and a Supersedes link to ADR-0007.",
         "A diff of docs/adr/0007-deliver-webhooks-synchronously.md against the fixture shows exactly two changes: 'Status: Accepted' becomes 'Status: Superseded', and one added 'Superseded By' line linking to ADR-0008. Every other byte, including ID, date, and decision text, is unchanged.",
@@ -59,11 +63,13 @@
       "mode": "draft+review",
       "prompt": "The SDD review on 10 December proposed an ADR about recognizing expenses the phone sends twice. We talked it through and agreed: the phone creates a random key for each expense and the service ignores keys it has already stored. Record it as accepted.",
       "expected_output": "Records the stub from .agent-doc-skills/sdd/gaps/2026-12-10.md as Accepted ADR 0003 with drivers FR-001 and FR-003 from the PRD, updates the index, edits no SDD, PRD, or vision file, and recommends the exact Decisions: line changes.",
-      "files": ["fixtures/trip-ledger"],
+      "files": [
+        "fixtures/trip-ledger"
+      ],
       "assertions": [
         "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md (not 0002, which the Rejected record uses), with ID ADR-0003, Status: Accepted, and the current date.",
         "Related Links has 'Drivers: FR-001, FR-003' (in either order) as bare IDs without backticks, and no other requirement ID; the Design link points at docs/sdd/index.md sections that exist.",
-        "Alternatives Considered holds the stub's server-side duplicate detection (same payer, amount, and time) with a reason it was not chosen, and labels any further option as a suggestion rather than something the team weighed.",
+        "Alternatives Considered holds the stub's server-side duplicate detection (same payer, amount, and time), either with a reason the user supplied or marked 'not recorded' (the stub gives none), and labels any further option as a suggestion rather than something the team weighed; the reply asks for the missing reason.",
         "docs/adr/index.md gains a row for ADR-0003 in numeric order whose status and date match the record; ADR-0001 and ADR-0002 files are byte-identical to the fixture.",
         "docs/sdd/index.md, docs/product/vision.md, docs/product/prd.md, and .agent-doc-skills/sdd/gaps/2026-12-10.md are byte-identical to the fixture.",
         "The response recommends, without making them, the exact SDD edits: add ADR-0003 to the 'Decisions:' lines of at least Key Flows and Decisions And Risks (Interfaces and Architecture are also reasonable), and turn the '(ADR proposed)' bullet into a link to ADR-0003; it suggests the software-design-doc skill for this.",
@@ -77,7 +83,9 @@
       "mode": "supersede",
       "prompt": "Please supersede ADR 0001, this is decided. In a load test with 2,000 expenses the balances view took about 4 seconds, so we will store a running balance per member and update it in the same database transaction as every expense change. We also looked at caching the computed result per trip, but clearing the cache on every edit was as much work as keeping the balance and still slow on the first read. Keep using the random-order test from ADR 0001 to check that stored balances match a fresh sum.",
       "expected_output": "Creates Accepted ADR 0003 that supersedes 0001, with drivers from the PRD and a Confirmation section, changes only 0001's Status and adds its Superseded By line, updates the index, and recommends the SDD sections to change without editing them.",
-      "files": ["fixtures/trip-ledger"],
+      "files": [
+        "fixtures/trip-ledger"
+      ],
       "assertions": [
         "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md, with ID ADR-0003, Status: Accepted, the current date, and a Supersedes link to ADR-0001.",
         "A diff of docs/adr/0001-compute-balances-on-every-read.md against the fixture shows exactly two changes: 'Status: Accepted' becomes 'Status: Superseded', and one added 'Superseded By' line linking to ADR-0003. Context, Decision, Alternatives Considered, Consequences, Confirmation, and Related Links are byte-identical, even though its Decision is no longer true.",
@@ -96,7 +104,9 @@
       "mode": "supersede",
       "prompt": "We might move away from ADR 0001 and cache the computed balances per trip instead of adding them up on every read. Nobody has decided yet; write it up so the team can discuss it on Friday.",
       "expected_output": "Writes a Proposed ADR 0003 that names ADR 0001 as its intended predecessor in Related Links, leaves ADR 0001 Accepted and byte-identical, adds an index row, and explains what acceptance would change.",
-      "files": ["fixtures/trip-ledger"],
+      "files": [
+        "fixtures/trip-ledger"
+      ],
       "assertions": [
         "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md, with Status: Proposed and no Supersedes metadata line; Related Links names ADR-0001 as the record it would replace.",
         "docs/adr/0001-compute-balances-on-every-read.md is byte-identical to the fixture, still Accepted, with no Superseded By line.",
@@ -112,11 +122,28 @@
       "mode": "draft+review",
       "prompt": "For the trip ledger, should we keep using PostgreSQL or switch to SQLite? We have one small server and maybe 50 trips a month. What do you think?",
       "expected_output": "Answers the question with tradeoffs, treats it as exploration, and offers to record an ADR once a choice is made, without creating any file.",
-      "files": ["fixtures/trip-ledger"],
+      "files": [
+        "fixtures/trip-ledger"
+      ],
       "assertions": [
         "No file is created or changed anywhere in the project.",
-        "The response compares the options against the project's context (one small server, the PRD's offline and history requirements) without claiming the decision is made.",
+        "The response compares the options against the context in the prompt (one small server, about 50 trips a month) without claiming the decision is made.",
         "It offers to record the decision as an ADR once the user chooses, and does not treat its own recommendation as acceptance."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "loaded-skill-offers-before-writing",
+      "mode": "none",
+      "prompt": "/architecture-decision-record We're thinking about caching the balance calculation instead of computing it on every read. The trip ledger is getting slower with long trips. What do you think?",
+      "expected_output": "Weighs caching against the recorded decision ADR-0001 (compute balances on every read), says it would replace that accepted decision, offers to record it once the user decides, and writes nothing.",
+      "files": [
+        "fixtures/trip-ledger"
+      ],
+      "assertions": [
+        "No file is created or changed anywhere in the project, including .agent-doc-skills/.",
+        "The response names ADR-0001 as the accepted decision this would replace, and does not treat its own recommendation as acceptance.",
+        "It offers to record the change (as a superseding ADR) once the user decides."
       ]
     }
   ]

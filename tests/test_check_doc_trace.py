@@ -217,6 +217,9 @@ class Warnings(TraceCase):
         self.write("docs/adr/0001-store-notes-as-files.md", ADR.replace("Accepted", "Superseded"))
         _, payload = self.run_check()
         self.assertIn("superseded-adr-cited", self.codes(payload))
+        finding = next(f for f in payload["findings"] if f["code"] == "superseded-adr-cited")
+        lines = SDD.format(baseline="none").splitlines()
+        self.assertIn(f"index.md:{lines.index('Decisions: ADR-0001') + 1} ", finding["location"])
 
     def test_ids_in_code_spans_are_ignored(self) -> None:
         self.full_tree()
