@@ -19,7 +19,7 @@ Record one consequential decision per ADR: the context, the choice, the alternat
 - **Never invent** context, evidence, alternatives, reasons for rejection, drivers, or IDs. Mark unknowns; label alternatives you suggest as suggestions, not history.
 - **Only the user decides status.** The statuses are `Proposed`, `Accepted`, `Rejected`, and `Superseded`. New records are `Proposed` unless the user, or supplied decision evidence, clearly says the decision was accepted or rejected. Never infer either from code.
 - **The body is frozen once Accepted.** After that, only `Status`, `Superseded By`, and repairs of broken links may change. A changed decision gets a new record through `supersede`. Adding a new link is not a repair. Two exceptions: filling a gap the record itself marks as `not recorded`, with facts the user supplies and without changing the decision; and fixing a typo when the user asks for it and the meaning stays the same.
-- **Real dates.** Use `date +%F` for new records and reports. Keep a historical record's original date.
+- **Real dates.** Use `date +%F` for new records and reports, and run `date +"%H:%M:%S %Z"` just before writing a report entry's heading; never estimate a time. Keep a historical record's original date.
 - Follow [references/doc-tree-conventions.md](references/doc-tree-conventions.md) exactly for IDs, citation lines, statuses, and report paths.
 
 **ADR triggers:** two or more viable options; no existing standard to follow; impact on structure, quality attributes, dependencies, or interfaces; hard to reverse; or a significant divergence from the planned design.
@@ -56,8 +56,8 @@ Use [references/adr-template.md](references/adr-template.md) for new collections
 
 ## Draft
 
-1. **Read** the request, the PRD (requirement IDs and quality targets), the SDD sections involved, the existing records and index, and the code the decision touches.
-2. **From an SDD stub** (in the conversation, or under proposed ADRs in an SDD report at `.agent-doc-skills/sdd/gaps/*.md` or `.agent-doc-skills/sdd/drift/*.md`, a hidden folder that searches of `docs/` miss): open it first, then use its context, options, choice, and every driver, after checking that the IDs exist in the PRD. Never write that something was not documented without opening the source. Mark what the stub leaves out (for example why an option lost) as `not recorded` and end the reply by asking for it.
+1. **Read** the request, the PRD (requirement IDs and quality targets), the SDD sections involved, the existing records and index, and the code the decision touches, including its callers. Search the whole code base before writing that a case is unhandled or not recorded.
+2. **From an SDD stub** (in the conversation, or under proposed ADRs in an SDD report at `.agent-doc-skills/sdd/gaps/*.md` or `.agent-doc-skills/sdd/drift/*.md`, a hidden folder that searches of `docs/` miss): open it first, then use its context, options, choice, and every driver, after checking that the IDs exist in the PRD. Never write that something was not documented without opening the source. Never mention "the response" or "the hand-off" inside a record. Mark what the stub leaves out (for example why an option lost) as `not recorded` and end the reply by asking for it.
 3. **Write** the record from the template and the index row.
 4. **Check** (below) and fix every error.
 5. For `draft+review`, review the record and write the gap report.
