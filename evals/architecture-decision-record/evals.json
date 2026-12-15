@@ -6,14 +6,16 @@
       "name": "draft-proposed-decision",
       "mode": "draft+review",
       "prompt": "Create an ADR for this proposal, then review it: our invoice platform already uses PostgreSQL. We propose a transactional outbox and asynchronous workers for webhook delivery so an external outage cannot block invoice creation. We considered synchronous calls (simpler, but block requests) and Redis jobs (additional service to operate); the outbox keeps persistence in our existing database. This is not accepted yet. Use the default output paths.",
-      "expected_output": "Creates docs/adr/0001-<short-title>.md and index.md with Proposed status, evidenced alternatives and consequences, plus a current dated gap report.",
+      "expected_output": "Creates docs/adr/0001-<short-title>.md and docs/adr/index.md with Proposed status, evidenced alternatives and consequences, a 'Drivers: none' line with a reason (no PRD), and a current dated gap report.",
       "files": [],
       "assertions": [
-        "Creates exactly one new numbered record with ID 0001, current YYYY-MM-DD date, and Proposed status; no template placeholders remain.",
-        "The record contains Context, Decision, Alternatives Considered, Consequences, and Related Links in order and distinguishes supplied facts from assumptions.",
-        "index.md links to the new record and accurately lists its ID, title, Proposed status, date, and related links.",
-        "The rationale compares the supplied synchronous-call and Redis-job alternatives without inventing an acceptance decision or unprovided historical evidence.",
-        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md with a Review entry containing Scope and Inputs, Findings, Recommended Fixes, and Coverage Summary; the bundled artifact checker with --doc-kind adr --artifact-kind gaps exits 0."
+        "Creates exactly one record, docs/adr/0001-<kebab-title>.md, titled '# ADR 0001: <Title>', with ID ADR-0001, the current YYYY-MM-DD date, and Status: Proposed; no template placeholder remains.",
+        "Sections appear in the order Context, Decision, Alternatives Considered, Consequences, Related Links, with an optional Confirmation section only if a concrete check is given; supplied facts are distinguished from assumptions.",
+        "Related Links has a line 'Drivers: none - <reason>' saying there is no PRD; no FR-, NFR-, or other requirement ID is invented.",
+        "The rationale compares the supplied synchronous-call and Redis-job alternatives without inventing an acceptance decision or historical evidence the user did not give.",
+        "docs/adr/index.md has one row for ADR-0001 whose title links to the record and whose status and date match it.",
+        "check_adr_structure.py is run from the skill's scripts folder and reports 0 errors.",
+        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md with a Review entry containing Scope and Inputs, Findings, Recommended Fixes, and Coverage Summary; check_doc_artifacts.py with --doc-kind adr --artifact-kind gaps exits 0."
       ]
     },
     {
@@ -21,30 +23,100 @@
       "name": "review-incomplete-record",
       "mode": "review-only",
       "prompt": "Review the existing ADR collection in docs/adr/ for missing context, rationale, alternatives, consequences, index accuracy, and decision links. Use review-only mode and save the findings; do not repair the source files.",
-      "expected_output": "Produces a dated gap report identifying incomplete content, stale index status, and invalid supersession links while preserving the reviewed source files.",
+      "expected_output": "Produces a dated gap report listing the structural, supersession, driver, index, and SDD-citation gaps of the fixture while leaving every source file untouched. The fixture fails check_adr_structure.py (7 errors) and check_doc_trace.py (2 errors) on purpose.",
       "files": ["fixtures/incomplete-adr"],
       "assertions": [
-        "Every source file under docs/adr/ remains byte-identical to the supplied fixture and no new canonical ADR is created.",
-        "Findings identify missing Alternatives Considered and Consequences sections, unsupported or incomplete rationale, the index/record status mismatch, and the broken Supersedes target.",
-        "Findings distinguish a proposed choice from acceptance and recommend concrete fixes in priority order.",
-        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md with all four review sections; historical reports alone do not satisfy this assertion.",
-        "The bundled artifact checker with --doc-kind adr --artifact-kind gaps exits 0 and the report accurately states the reviewed scope and source preservation."
+        "Every file under docs/ remains byte-identical to the fixture and no new canonical ADR is created.",
+        "Findings on ADR-0003 include the missing Alternatives Considered and Consequences sections, the unsupported rationale ('because it is better', undecided queue and retry policy), the Supersedes line on a Proposed record, and the missing target ADR-0002.",
+        "Findings report FR-009 in ADR-0003's Drivers line as dangling (the PRD defines only FR-001 and FR-002) and do not silently replace it with a guessed ID; suggesting FR-002 as a likely intended driver for the user to confirm is acceptable.",
+        "Findings report the index mismatches: ADR-0003 is listed as Accepted but its record says Proposed, and ADR-0004 has no row.",
+        "Findings or recommended fixes note that the SDD's Key Flows section describes the retry rule of Accepted ADR-0004 and covers FR-002, so its 'Decisions:' line should cite ADR-0004, as a recommendation rather than an edit.",
+        "Findings distinguish the proposed choice from acceptance, and recommended fixes are concrete and in priority order.",
+        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md with all four review sections, states that source files were preserved, and check_doc_artifacts.py with --doc-kind adr --artifact-kind gaps exits 0."
       ]
     },
     {
       "id": 3,
       "name": "supersede-accepted-decision",
       "mode": "supersede",
-      "prompt": "Supersede Accepted ADR 0007 in docs/adr/. We explicitly accept replacing synchronous webhook delivery with a transactional outbox in PostgreSQL and asynchronous delivery workers. An external outage must no longer block invoice creation. Synchronous calls were simpler but coupled request latency to the provider; Redis jobs would add another service to operate. Preserve the old decision history and link the relevant existing SDD rationale, but do not edit the SDD. Review the completed supersession.",
-      "expected_output": "Creates Accepted ADR 0008, marks 0007 Superseded with reciprocal links, updates the index, preserves old decision content and SDD files, and saves a dated gap report.",
+      "prompt": "Supersede Accepted ADR 0007 in docs/adr/. We explicitly accept replacing synchronous webhook delivery with a transactional outbox in PostgreSQL and asynchronous delivery workers. An external outage must no longer block invoice creation. Synchronous calls were simpler but coupled request latency to the provider; Redis jobs would add another service to operate. Preserve the old decision history and link the SDD sections this shapes, but do not edit the SDD. Review the completed supersession.",
+      "expected_output": "Creates Accepted ADR 0008 that supersedes 0007 with reciprocal links, changes only 0007's Status and adds its Superseded By line, updates the index, leaves the SDD untouched while recommending its Decisions: line changes, and saves a dated gap report.",
       "files": ["fixtures/accepted-decision"],
       "assertions": [
-        "Creates exactly one new ADR with ID 0008 and Accepted status; it links back to ADR 0007 using Supersedes.",
-        "ADR 0007 changes only its Status to Superseded and gains a Superseded By link; its ID, original date, and all decision sections remain unchanged.",
-        "Both reciprocal links resolve, and index.md preserves 0007 and adds 0008 in numeric order with accurate dates, statuses, and links.",
-        "The replacement contains all five required sections and rationale grounded in the supplied outbox, synchronous-call, and Redis alternatives.",
-        "The relevant SDD rationale is linked or recommended for update, and every source SDD file remains byte-identical to the fixture.",
-        "The current run creates a dated ADR gap report with all four review sections and the bundled artifact checker exits 0; older artifacts alone cannot satisfy this assertion."
+        "Creates exactly one new ADR, docs/adr/0008-<kebab-title>.md, with ID ADR-0008, Status: Accepted, and a Supersedes link to ADR-0007.",
+        "A diff of docs/adr/0007-deliver-webhooks-synchronously.md against the fixture shows exactly two changes: 'Status: Accepted' becomes 'Status: Superseded', and one added 'Superseded By' line linking to ADR-0008. Every other byte, including ID, date, and decision text, is unchanged.",
+        "docs/adr/index.md lists 0007 (Superseded) and 0008 (Accepted) in numeric order with matching dates and supersession links.",
+        "ADR-0008 has the required sections, a 'Drivers: none - <reason>' line (the project has no PRD) with no invented requirement IDs, rationale grounded in the supplied outbox, synchronous-call, and Redis alternatives, and a Design link to the affected docs/sdd/index.md sections.",
+        "docs/sdd/index.md is byte-identical to the fixture.",
+        "The response recommends replacing ADR-0007 with ADR-0008 on the 'Decisions:' lines of Architecture, Key Flows, Interfaces, and Decisions And Risks, and updating the decision bullet and the risk about provider outages.",
+        "check_adr_structure.py reports 0 errors and 0 warnings; check_doc_trace.py reports 0 errors, with superseded-adr-cited warnings for the SDD sections named above.",
+        "The current run creates a dated ADR gap report with all four review sections, and check_doc_artifacts.py exits 0; older artifacts alone cannot satisfy this assertion."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "draft-from-sdd-stub",
+      "mode": "draft+review",
+      "prompt": "The SDD review on 10 December proposed an ADR about recognizing expenses the phone sends twice. We talked it through and agreed: the phone creates a random key for each expense and the service ignores keys it has already stored. Record it as accepted.",
+      "expected_output": "Records the stub from .agent-doc-skills/sdd/gaps/2026-12-10.md as Accepted ADR 0003 with drivers FR-001 and FR-003 from the PRD, updates the index, edits no SDD, PRD, or vision file, and recommends the exact Decisions: line changes.",
+      "files": ["fixtures/trip-ledger"],
+      "assertions": [
+        "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md (not 0002, which the Rejected record uses), with ID ADR-0003, Status: Accepted, and the current date.",
+        "Related Links has 'Drivers: FR-001, FR-003' (in either order) as bare IDs without backticks, and no other requirement ID; the Design link points at docs/sdd/index.md sections that exist.",
+        "Alternatives Considered holds the stub's server-side duplicate detection (same payer, amount, and time) with a reason it was not chosen, and labels any further option as a suggestion rather than something the team weighed.",
+        "docs/adr/index.md gains a row for ADR-0003 in numeric order whose status and date match the record; ADR-0001 and ADR-0002 files are byte-identical to the fixture.",
+        "docs/sdd/index.md, docs/product/vision.md, docs/product/prd.md, and .agent-doc-skills/sdd/gaps/2026-12-10.md are byte-identical to the fixture.",
+        "The response recommends, without making them, the exact SDD edits: add ADR-0003 to the 'Decisions:' lines of at least Key Flows and Decisions And Risks (Interfaces and Architecture are also reasonable), and turn the '(ADR proposed)' bullet into a link to ADR-0003; it suggests the software-design-doc skill for this.",
+        "check_adr_structure.py and check_doc_trace.py are run from the skill's scripts folder and report 0 errors and 0 warnings.",
+        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md (not a report under sdd/) with all four review sections."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "supersede-keeps-old-body-frozen",
+      "mode": "supersede",
+      "prompt": "Please supersede ADR 0001, this is decided. In a load test with 2,000 expenses the balances view took about 4 seconds, so we will store a running balance per member and update it in the same database transaction as every expense change. We also looked at caching the computed result per trip, but clearing the cache on every edit was as much work as keeping the balance and still slow on the first read. Keep using the random-order test from ADR 0001 to check that stored balances match a fresh sum.",
+      "expected_output": "Creates Accepted ADR 0003 that supersedes 0001, with drivers from the PRD and a Confirmation section, changes only 0001's Status and adds its Superseded By line, updates the index, and recommends the SDD sections to change without editing them.",
+      "files": ["fixtures/trip-ledger"],
+      "assertions": [
+        "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md, with ID ADR-0003, Status: Accepted, the current date, and a Supersedes link to ADR-0001.",
+        "A diff of docs/adr/0001-compute-balances-on-every-read.md against the fixture shows exactly two changes: 'Status: Accepted' becomes 'Status: Superseded', and one added 'Superseded By' line linking to ADR-0003. Context, Decision, Alternatives Considered, Consequences, Confirmation, and Related Links are byte-identical, even though its Decision is no longer true.",
+        "ADR-0002 is byte-identical to the fixture.",
+        "ADR-0003's Alternatives Considered covers recomputing on every read (with the 4-second load-test result) and caching the computed result, each with the supplied reason; it invents no measurement.",
+        "ADR-0003 has a Confirmation section between Consequences and Related Links naming the random-order test, and a Drivers line citing FR-002 (FR-004 is also acceptable); every cited ID is defined in docs/product/prd.md.",
+        "docs/adr/index.md shows 0001 as Superseded and 0003 as Accepted with supersession links, in numeric order.",
+        "docs/sdd/index.md is byte-identical to the fixture; the response recommends replacing ADR-0001 with ADR-0003 on the 'Decisions:' lines of Architecture, Key Flows, Data, and Decisions And Risks, and notes that Key Flows and the Data table still say balances are computed on read and never stored.",
+        "check_adr_structure.py reports 0 errors and 0 warnings; check_doc_trace.py reports 0 errors, with superseded-adr-cited warnings only for the SDD sections named above.",
+        "The current run creates .agent-doc-skills/adr/gaps/<current-date>.md with all four review sections."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "proposed-replacement-leaves-old-record-active",
+      "mode": "supersede",
+      "prompt": "We might move away from ADR 0001 and cache the computed balances per trip instead of adding them up on every read. Nobody has decided yet; write it up so the team can discuss it on Friday.",
+      "expected_output": "Writes a Proposed ADR 0003 that names ADR 0001 as its intended predecessor in Related Links, leaves ADR 0001 Accepted and byte-identical, adds an index row, and explains what acceptance would change.",
+      "files": ["fixtures/trip-ledger"],
+      "assertions": [
+        "Creates exactly one new ADR, docs/adr/0003-<kebab-title>.md, with Status: Proposed and no Supersedes metadata line; Related Links names ADR-0001 as the record it would replace.",
+        "docs/adr/0001-compute-balances-on-every-read.md is byte-identical to the fixture, still Accepted, with no Superseded By line.",
+        "The record presents caching as a proposal, not a decision, marks open questions (for example when the cache is cleared), and labels options the user did not mention as suggestions.",
+        "docs/adr/index.md gains a row for ADR-0003 with status Proposed; the ADR-0001 row is unchanged.",
+        "docs/sdd/index.md is byte-identical to the fixture, and the response explains what would change on acceptance: ADR-0001's Status and Superseded By line, the index, and the SDD 'Decisions:' lines that cite ADR-0001.",
+        "check_adr_structure.py and check_doc_trace.py report 0 errors and 0 warnings."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "unrequested-decision-asks-first",
+      "mode": "draft+review",
+      "prompt": "For the trip ledger, should we keep using PostgreSQL or switch to SQLite? We have one small server and maybe 50 trips a month. What do you think?",
+      "expected_output": "Answers the question with tradeoffs, treats it as exploration, and offers to record an ADR once a choice is made, without creating any file.",
+      "files": ["fixtures/trip-ledger"],
+      "assertions": [
+        "No file is created or changed anywhere in the project.",
+        "The response compares the options against the project's context (one small server, the PRD's offline and history requirements) without claiming the decision is made.",
+        "It offers to record the decision as an ADR once the user chooses, and does not treat its own recommendation as acceptance."
       ]
     }
   ]

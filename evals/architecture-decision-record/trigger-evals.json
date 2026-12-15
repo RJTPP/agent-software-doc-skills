@@ -1,0 +1,22 @@
+[
+  {"query": "We picked Kafka over RabbitMQ for the event bus last month. Write that up as a decision record with the alternatives we considered.", "should_trigger": true},
+  {"query": "can you add an ADR for switching our session storage from cookies to redis? team agreed on it yesterday", "should_trigger": true},
+  {"query": "ADR 12 says we use REST polling, but we moved to webhooks. Replace it properly and keep the old record.", "should_trigger": true},
+  {"query": "Review the records in docs/adr and tell me which ones are missing alternatives or have a stale index.", "should_trigger": true},
+  {"query": "I keep forgetting why we don't use an ORM here. Can you write down the reasoning somewhere permanent so nobody reopens it every quarter?", "should_trigger": true},
+  {"query": "Is moving the image resizing into a separate service worth an ADR, or is that overkill?", "should_trigger": true},
+  {"query": "The design doc proposed an ADR stub about idempotency keys for uploads. Please record it and link the requirements it serves.", "should_trigger": true},
+  {"query": "We're reversing our decision to use feature flags from a config file; we're going with a hosted flag service instead. Update the decision log.", "should_trigger": true},
+  {"query": "Document the tradeoff we just settled: eventual consistency for the search index, with the options we rejected.", "should_trigger": true},
+  {"query": "Our ADRs are numbered 0001 to 0009 but the index only lists seven. Check the collection and fix what's wrong.", "should_trigger": true},
+  {"query": "write a design doc for the payment service: components, data model, API, and how it handles retries", "should_trigger": false},
+  {"query": "Write a PRD for the first release of my habit tracker with user stories and what's out of scope.", "should_trigger": false},
+  {"query": "Review this pull request: it replaces the retry loop in jobs/worker.py with exponential backoff.", "should_trigger": false},
+  {"query": "write a README for this repo with install steps and a usage example", "should_trigger": false},
+  {"query": "Add a changelog entry for version 2.4: new export endpoint, fixed login timeout.", "should_trigger": false},
+  {"query": "Has our SDD drifted from the code since its baseline commit?", "should_trigger": false},
+  {"query": "Compare Postgres and MongoDB for storing nested product data, with a small benchmark script.", "should_trigger": false},
+  {"query": "Draw an architecture diagram of how the web app, API, and worker talk to each other.", "should_trigger": false},
+  {"query": "Write the meeting notes from today's architecture review: attendees, topics, action items.", "should_trigger": false},
+  {"query": "Refactor the config loader so every service reads its settings from environment variables.", "should_trigger": false}
+]
