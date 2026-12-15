@@ -383,7 +383,7 @@ def check_prd(doc: Document, force_full: bool, report: Report) -> str:
     if questions is not None:
         for item in top_items(questions):
             match = QUESTION_ITEM_RE.match(item.text.strip())
-            if match and not re.search(r"\bblocks\b", match.group(2), re.I):
+            if match and not re.search(r"\bblocks\s+(?:none\b|(?:US|FR|NFR|SC)-\d{3,})", match.group(2), re.I):
                 report.add("warning", "question-blocks-nothing", _loc(doc, item.number),
                            f"{match.group(1)} should name what it blocks: '- **{match.group(1)}** blocks FR-###: ...'")
 

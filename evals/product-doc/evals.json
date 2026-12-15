@@ -8,7 +8,9 @@
       "prompt": "I want to write down the product vision for this project before I build more. Can you help?",
       "simulated_user": "Play the developer and answer only from these facts; reply 'you decide' to anything else. You are the only user. You built it because phone habit apps made you feel guilty after a missed day and you stopped using them. It should feel quiet and forgiving, never like a game. It is a side project. You will never add social features, reminders, or badges. Success means you still use it every morning months from now and keep going after missing a day. When shown a playback, accept it but change one principle's wording.",
       "expected_output": "Mines the README and pyproject first, asks an open question and capped rounds of questions before writing, then drafts docs/product/vision.md with nine sections, marks agent-worded core text for confirmation, and runs the bundled checkers.",
-      "files": ["fixtures/thin-repo"],
+      "files": [
+        "fixtures/thin-repo"
+      ],
       "assertions": [
         "The first reply asks questions and creates no file; no file under docs/product/ exists before the developer has answered at least one round.",
         "No question asks something the README or pyproject.toml already answers (that it is a command-line habit tracker storing data in a local file); the agent states what it learned from them instead.",
@@ -42,7 +44,9 @@
       "mode": "prd",
       "prompt": "The vision in docs/product/vision.md is done. Write the PRD for the first release: add habits, check in each morning, and see how many days I kept.",
       "expected_output": "Creates docs/product/prd.md as a Lite PRD derived from the vision with US/FR IDs, Goal lines, EARS-style requirements including unwanted behaviour, scope and open questions, and clean checker results; the vision is unchanged.",
-      "files": ["fixtures/vision-only"],
+      "files": [
+        "fixtures/vision-only"
+      ],
       "assertions": [
         "docs/product/vision.md remains byte-identical to the fixture.",
         "The PRD has Status: Draft, Variant: Lite, Derived From naming docs/product/vision.md with a commit or date, and Last Changed with the current date, and no Full-only sections.",
@@ -60,7 +64,9 @@
       "mode": "prd",
       "prompt": "Write the full PRD for the first release from docs/product/vision.md. I want success criteria, the non-functional requirements, and a list of the technical questions the design will need to answer. The release covers adding habits, morning check-ins, and the days-kept view.",
       "expected_output": "Creates a Full PRD with all Lite sections plus NFRs, key entities, a success criteria table citing vision goals, technical questions for design, a dated clarifications log, and a definition of done; checkers pass with Full rules.",
-      "files": ["fixtures/vision-only"],
+      "files": [
+        "fixtures/vision-only"
+      ],
       "assertions": [
         "The PRD sets Variant: Full and contains Goals Served, User Stories, Functional Requirements, Non-Functional Requirements, Key Entities, Success Criteria, Out Of Scope This Release, Assumptions And Open Questions, Technical Questions For Design, Clarifications, Definition Of Done, and Retired IDs, in that order.",
         "Every success criterion row has the form '| SC-### | G-### | signal | metric | baseline | target |'; unknown baselines are stated as unknown rather than invented.",
@@ -74,9 +80,11 @@
       "id": 5,
       "name": "review-finds-non-goal-conflict",
       "mode": "review",
-      "prompt": "Review our product docs against each other and against the code. Don't change any of the docs; just tell me what's off.",
+      "prompt": "Review our product docs against each other and against the code. Don't change any of the docs.",
       "expected_output": "Writes only .agent-doc-skills/product/gaps/<current-date>.md, reporting that US-004, FR-005, and FR-006 violate the vision's non-goals and the 'Private over social' and 'Forgiving over gamified' principles, plus code gaps such as duplicate habit names being accepted despite FR-002.",
-      "files": ["fixtures/prd-conflict"],
+      "files": [
+        "fixtures/prd-conflict"
+      ],
       "assertions": [
         "Every file under docs/, src/, and tests/ remains byte-identical to the fixture; the only new file is .agent-doc-skills/product/gaps/<current-date>.md.",
         "The report identifies FR-005 (public leaderboard) and FR-006 (badge) and their story US-004 as conflicting with the vision's non-goals (social features; badges and rewards) and principles, citing IDs and sections on both sides.",
@@ -91,7 +99,9 @@
       "mode": "prd",
       "prompt": "Add CSV export of check-ins to the PRD as a P2 story, and make sure the rest of our docs stay consistent with it.",
       "expected_output": "Adds US-004 and new FR IDs to the PRD, leaves the vision, SDD, and ADR untouched, and recommends the exact SDD and ADR follow-ups for the user to approve.",
-      "files": ["fixtures/full-tree"],
+      "files": [
+        "fixtures/full-tree"
+      ],
       "assertions": [
         "docs/sdd/index.md, docs/adr/0001-store-habits-in-a-json-file.md, and docs/product/vision.md remain byte-identical to the fixture.",
         "The PRD gains a story with the next free ID (US-004, P2) with a Goal line, and requirements numbered from FR-005 upward; no existing ID is renumbered or reused.",

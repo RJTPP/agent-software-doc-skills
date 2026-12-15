@@ -70,7 +70,7 @@ Path: `.agent-doc-skills/sdd/drift/YYYY-MM-DD.md`. Written by `drift-check`; nev
 
 | Area (paths) | What changed | SDD impact | Sections affected |
 | --- | --- | --- | --- |
-| <paths> | <one line> | <architecture, component, interface, data, runtime, dependency, quality, risk, or none> | <file and section> |
+| <paths> | <one line naming each added, removed, or changed operation, route, or store> | <architecture, component, interface, data, runtime, dependency, quality, risk, or none> | <file and section> |
 
 ### Changed PRD IDs And Suspect Sections
 

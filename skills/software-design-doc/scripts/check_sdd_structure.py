@@ -348,7 +348,7 @@ def check_coverage(doc: Document, section: Section | None, expected: dict[str, s
     found: dict[str, str] = {}
     for _, cells in rows:
         if len(cells) >= 4 and re.fullmatch(r"(?:FR|NFR)-\d{3,}", cells[0]):
-            found[cells[0]] = cells[-1].lower()
+            found[cells[0]] = f"{cells[-2]} | {cells[-1].lower()}"  # sections (with lines) and status
     if found != expected:
         stale = sorted(set(found) ^ set(expected) | {k for k in found if k in expected and found[k] != expected[k]})
         report.add("warning", "coverage-stale", f"{doc.rel}:{section.line} ({section.title})",
@@ -404,7 +404,10 @@ def expected_coverage(args: argparse.Namespace) -> dict[str, str] | None:
     trace_args = trace.parse_args(["--root", args.root, "--product-dir", args.product_dir,
                                    "--sdd-dir", args.sdd_dir, "--adr-dir", args.adr_dir])
     _, details = trace.run(trace_args)
-    return {item: ("covered" if info["sections"] else "missing") for item, info in details["coverage"].items()}
+    return {
+        item: f"{'<br>'.join(info['sections']) or '-'} | {'covered' if info['sections'] else 'missing'}"
+        for item, info in details["coverage"].items()
+    }
 
 
 def resolve_dir(root: Path, raw: str, label: str) -> Path:

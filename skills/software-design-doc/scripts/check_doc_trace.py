@@ -70,6 +70,7 @@ class Section:
     title: str
     covers: list[str] = field(default_factory=list)
     decisions: list[str] = field(default_factory=list)
+    decisions_line: int = 0
 
     @property
     def location(self) -> str:
@@ -221,6 +222,7 @@ def parse_sdd(sdd_dir: Path, root: Path) -> tuple[list[Section], list[tuple[str,
                     current.covers.extend(_ids_in(cite_line.group(2)))
                 elif key == "decisions":
                     current.decisions.extend(_adr_ids_in(cite_line.group(2)))
+                    current.decisions_line = number
             for cited in _ids_in(line) + _adr_ids_in(line):
                 cites.append((cited, rel, number))
     return sections, cites, baseline
@@ -386,7 +388,8 @@ def run(args: argparse.Namespace) -> tuple[Report, dict[str, Any]]:
         for adr_id in section.decisions:
             adr = adrs.get(adr_id)
             if adr and adr.status == "Superseded":
-                report.add("warning", "superseded-adr-cited", section.location,
+                report.add("warning", "superseded-adr-cited",
+                           f"{section.file}:{section.decisions_line} ({section.title})",
                            f"{adr_id} is superseded; cite its replacement")
 
     requirements = [d for d in defs.values() if d.id.split("-")[0] in ("FR", "NFR") and not d.retired]

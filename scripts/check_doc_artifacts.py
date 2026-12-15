@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copy Reference: check_doc_artifacts.py
-# Version: 0.1.2
+# Version: 1.0.0
 # Synced-On: 2026-12-15
 # NOTE: This file is intentionally duplicated in:
 # - scripts/check_doc_artifacts.py
@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 from typing import Any
 
-SCRIPT_VERSION = "0.1.2"
+SCRIPT_VERSION = "1.0.0"
 DATE_FILE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.md$")
 
 
@@ -171,8 +171,8 @@ def main() -> int:
     result["passed"] = passed
 
     for check in checks:
-        status = "PASS" if check["passed"] else "FAIL"
-        print(f"[{status}] ({check['severity']}) {check['id']}: {check['evidence']}")
+        if not check["passed"]:
+            print(f"FAIL ({check['severity']}) {check['id']}: {check['evidence']}")
     print(
         "Summary: "
         f"doc_kind={args.doc_kind} artifact_kind={args.artifact_kind} checks={len(checks)} "

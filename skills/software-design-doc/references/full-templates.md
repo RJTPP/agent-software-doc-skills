@@ -93,7 +93,7 @@ Decisions: none
 | Interface | <concerns> | [Interfaces](05-interfaces.md) |
 | Interaction | <concerns> | [Key Flows](02-architecture.md#key-flows) |
 | Deployment | <concerns> | [Runtime And Deployment](06-runtime-and-deployment.md) |
-| <viewpoint left out> | Not applicable: <reason> | none |
+| <one row for each of Dependency, State, Algorithm, Resource not used above> | Not applicable: <reason> | none |
 ~~~~
 
 ### `02-architecture.md`

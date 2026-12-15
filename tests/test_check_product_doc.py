@@ -367,6 +367,9 @@ class Prd(CheckerCase):
         self.docs(vision=None, prd=PRD.replace("**Q-001** blocks FR-002:", "**Q-001**"))
         _, payload = self.run_check()
         self.assertIn("question-blocks-nothing", self.codes(payload))
+        self.docs(vision=None, prd=PRD.replace("**Q-001** blocks FR-002:", "**Q-001** blocks nothing yet:"))
+        _, payload = self.run_check()
+        self.assertIn("question-blocks-nothing", self.codes(payload))
 
     def test_bad_status_and_variant(self) -> None:
         self.docs(vision=None, prd=PRD.replace("Status: Draft", "Status: Done").replace("Variant: Lite", "Variant: Huge"))

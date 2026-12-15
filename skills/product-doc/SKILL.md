@@ -42,13 +42,13 @@ A PRD cites vision goals, so `prd` mode without a vision first runs the vision f
 Used by `vision` mode. Read [references/question-bank.md](references/question-bank.md) for prompts and techniques.
 
 1. **Mine the repository first.** Read the README, manifests, `AGENTS.md` or `CLAUDE.md`, and existing `docs/`. Never ask what they already answer; mention what you learned in one or two lines so the developer can correct it.
-2. **One open prompt.** Ask the developer to describe the product in their own words: what it is, who it is for, why they are building it.
+2. **One open prompt.** Ask the developer to describe the product in their own words: what it is, who it is for, why they are building it. It counts as one of round 1's four questions.
 3. **At most three rounds of about four questions**, in vision order: (1) why it exists, for whom and not for whom; (2) the job and the switch, feel and mental model; (3) principles, non-goals and appetite, outcomes. Skip anything already answered. Ask "how do you know?" for load-bearing beliefs.
-4. **Question format.** Use a structured question tool when one is available (up to four questions per call); otherwise send a numbered plain-text list, one message per round. In the vision interview, offer contrasting *examples* from unrelated invented products, never a recommended answer for this product.
+4. **Question format.** Use a structured question tool when one is available (up to four questions per call); otherwise send a numbered plain-text list, one message per round. In the vision interview, offer contrasting *examples* that each name an unrelated invented product, never a recommended, sample, or candidate answer for this product.
 5. **Stop** after three rounds, or earlier when the developer says "enough" or "just write it". "You decide" skips one question: record it as an assumption, not a decision. Do not chase every gap.
 6. **Draft** from [references/vision-template.md](references/vision-template.md). Mark every unanswered item `Assumption:` or list it under Leaps Of Faith. Mark agent-worded text `(proposed — confirm)`. Keep `Status: Draft`.
 7. **Self-review** with [references/principles-and-antipatterns.md](references/principles-and-antipatterns.md): five principle tests, stability rules, anti-pattern checklist. Fix what you can without inventing intent; turn the rest into playback questions.
-8. **One playback round.** Show the one-liner, principles, and non-goals (and any principle that failed a test) and ask where they are wrong. Apply the answers, remove confirmed markers, and set `Status: Current` only when the developer accepts the document.
+8. **One playback round.** Show the one-liner, principles, and non-goals (and any principle that failed a test) and ask where they are wrong. Say only what the file really shows. Remove `(proposed — confirm)` only from items the developer explicitly confirmed; after "you decide" or a general "looks good", keep the text but mark it `Assumption:`. Set `Status: Current` only when the developer accepts the document.
 
 **Fast path.** When the opening message already covers most sections, or the developer asks to skip the interview, ask a single round about the remaining gaps (or none), draft, and go straight to playback. The one-liner, principles, and non-goals still need explicit confirmation.
 
@@ -78,7 +78,7 @@ Read [references/prd-template.md](references/prd-template.md) before drafting.
 
 1. **Read** the vision (goals, principles, non-goals), the repository (features that already exist, routes, tests), and any existing PRD. Update an existing PRD in place; IDs are append-only and retired IDs move to `Retired IDs` with a successor.
 2. **Choose the variant.** Lite by default. Use Full when asked, or when scope is large or risky (money, personal data, data loss, several user roles, external integrations); say which you chose and why in one line so the developer can override it.
-3. **Clarify** only what blocks requirements: at most four questions in one round, ranked by impact × uncertainty, each with a recommended answer and a one-line reason. Skip the round when nothing blocks. Unanswered questions become `Q-###` items naming the IDs they block.
+3. **Clarify** only what blocks requirements: at most four questions in one round, ranked by impact × uncertainty, each with a recommended answer and a one-line reason. Ask before drafting when an open question would block a P1 requirement, unless the developer asked to skip questions; skip the round only when nothing blocks. Unanswered questions become `Q-###` items naming the IDs they block.
 4. **Draft.** Stories `### US-001 (P1) Title` with `Goal: G-###` directly under the heading and Given/When/Then scenarios; one story format per PRD; P1 stories are each a demoable slice. Requirements are one EARS-style sentence each, `- **FR-001** [US-001] When <trigger>, the <system> shall <response>.`, one trigger per requirement, including unwanted-behaviour requirements (`If ..., then ...`). List deferred work under Out Of Scope This Release and cite vision non-goals by reference only.
 5. **Keep it a behaviour contract.** No technology, schema, layout, or library choices; put open technical points under Technical Questions For Design (Full) or in the handoff. Prefer a few sharp stories to many vague ones.
 6. **Check against the vision.** A requirement that serves a non-goal, contradicts a principle, or targets the "not for" audience is a conflict: raise it with the developer instead of silently editing either document.
@@ -90,13 +90,13 @@ Never rewrites the vision, PRD, SDD, ADRs, or code.
 
 1. Read the vision, PRD, and, when present, `docs/sdd/`, `docs/adr/`, and the code and tests behind P1 requirements.
 2. Run both checkers (below). Add `--tests "<glob>"` to the trace check when the project has tests, and `--coverage-table` when an SDD exists.
-3. Look for: structural failures; anti-pattern hits; vision and PRD conflicts (a requirement that violates a principle or non-goal, stories citing changed or missing goals, outcomes no story serves); PRD and code or SDD gaps (P1 behaviour missing in code, code behaviour the PRD lacks, P1 requirements no SDD section covers). Classify each code mismatch as a likely bug or a likely PRD change request; the user decides.
-4. Write `.agent-doc-skills/product/gaps/<date>.md` from [references/review-report-template.md](references/review-report-template.md). On a repeat run the same day, append a new Review entry with the current time and timezone; preserve earlier entries and other dates.
+3. Look for: structural failures; anti-pattern hits; vision and PRD conflicts (a requirement that violates a principle or non-goal, stories citing changed or missing goals, outcomes no story serves); PRD and code or SDD gaps (P1 behaviour missing in code, code behaviour the PRD lacks, P1 requirements no SDD section covers). Label every code mismatch, including partly built behaviour, `Likely bug` or `Likely PRD change request`; the user decides.
+4. Unless the user asked for an answer in chat only, write `.agent-doc-skills/product/gaps/<date>.md` from [references/review-report-template.md](references/review-report-template.md). On a repeat run the same day, append a new Review entry with the current time and timezone; preserve earlier entries and other dates.
 5. Confirm the current run's entry exists, then run the artifact checker. It checks filenames and readability only, so an older report alone does not count.
 
 ## Checks
 
-Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and other arguments point at the project.
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and other arguments point at the project. Write the script path out in full in each command instead of storing it in a shell variable, which many permission setups refuse.
 
 ```bash
 python3 <skill-dir>/scripts/check_product_doc.py --root .
@@ -104,7 +104,7 @@ python3 <skill-dir>/scripts/check_doc_trace.py --root .
 python3 <skill-dir>/scripts/check_doc_artifacts.py --artifact-root .agent-doc-skills --doc-kind product --artifact-kind gaps
 ```
 
-- `check_product_doc.py`: required sections and metadata, vision length (`--max-vision-words`, default 700), 3–5 principles, at least one non-goal, `G-###` outcomes, story priority and `Goal:` lines, requirement IDs and bracketed links, ID format, and leftover placeholders. Full sections are required when `Variant: Full` or `--full`. Use `--only vision` while only the vision exists.
+- `check_product_doc.py`: required sections and metadata, vision length (`--max-vision-words`, default 700), 3–5 principles, at least one non-goal, `G-###` outcomes, story priority and `Goal:` lines, requirement IDs and bracketed links, ID format, and leftover placeholders. Full sections are required when `Variant: Full` or `--full`. Use `--only vision` while only the vision exists, and still run `check_doc_trace.py`.
 - `check_doc_trace.py`: duplicate or misplaced IDs, dangling citations, stories without goals, retired IDs still cited, and, with an SDD or tests present, P1 coverage.
 - Both print failures only plus one summary line; add `--format json` for machine-readable output. Run them before finishing `vision`, `prd`, and `review`, and fix every error. Report remaining warnings with a reason.
 

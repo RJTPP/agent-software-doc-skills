@@ -18,7 +18,7 @@ Record one consequential decision per ADR: the context, the choice, the alternat
 - **Ask before recording an unrequested decision.** A request to create, update, review, or supersede an ADR authorizes those outputs. Otherwise, when a discussion reaches a decision that meets the triggers below, offer to record it and wait. Loading this skill is not consent, and exploring options is not deciding.
 - **Never invent** context, evidence, alternatives, reasons for rejection, drivers, or IDs. Mark unknowns; label alternatives you suggest as suggestions, not history.
 - **Only the user decides status.** The statuses are `Proposed`, `Accepted`, `Rejected`, and `Superseded`. New records are `Proposed` unless the user, or supplied decision evidence, clearly says the decision was accepted or rejected. Never infer either from code.
-- **The body is frozen once Accepted.** After that, only `Status`, `Superseded By`, and repairs of broken links may change. A changed decision gets a new record through `supersede`. Fix a typo in a frozen record only when the user asks for it and the meaning stays the same.
+- **The body is frozen once Accepted.** After that, only `Status`, `Superseded By`, and repairs of broken links may change. A changed decision gets a new record through `supersede`. Adding a new link is not a repair. Two exceptions: filling a gap the record itself marks as `not recorded`, with facts the user supplies and without changing the decision; and fixing a typo when the user asks for it and the meaning stays the same.
 - **Real dates.** Use `date +%F` for new records and reports. Keep a historical record's original date.
 - Follow [references/doc-tree-conventions.md](references/doc-tree-conventions.md) exactly for IDs, citation lines, statuses, and report paths.
 
@@ -56,7 +56,7 @@ Use [references/adr-template.md](references/adr-template.md) for new collections
 ## Draft
 
 1. **Read** the request, the PRD (requirement IDs and quality targets), the SDD sections involved, the existing records and index, and the code the decision touches.
-2. **From an SDD stub** (in a conversation or an SDD gap report): use its context, options, choice, and drivers, after checking that the IDs exist in the PRD. Ask about anything the stub leaves open rather than filling it in.
+2. **From an SDD stub** (in the conversation, or under proposed ADRs in an SDD report at `.agent-doc-skills/sdd/gaps/*.md` or `.agent-doc-skills/sdd/drift/*.md`, a hidden folder that searches of `docs/` miss): open it first, then use its context, options, choice, and every driver, after checking that the IDs exist in the PRD. Never write that something was not documented without opening the source. Mark what the stub leaves out (for example why an option lost) as `not recorded` and end the reply by asking for it.
 3. **Write** the record from the template and the index row.
 4. **Check** (below) and fix every error.
 5. For `draft+review`, review the record and write the gap report.
@@ -65,7 +65,7 @@ Use [references/adr-template.md](references/adr-template.md) for new collections
 
 1. Identify the Accepted record being replaced. If the target is missing, ambiguous, or not Accepted, say so and ask.
 2. Draft the replacement with a new number. The old record being accepted does not make the replacement accepted.
-3. **Replacement still Proposed:** leave the old record exactly as it is, add no `Supersedes` line, name the intended predecessor in Related Links, add an index row, and explain what acceptance would change. A gap report is optional here.
+3. **Replacement still Proposed:** leave the old record exactly as it is, add no `Supersedes` line, name the intended predecessor in Related Links, add an index row, and explain what acceptance would change: the old record's `Status` and `Superseded By` line, both index rows, and every SDD section whose `Decisions:` line cites the old record. A gap report is optional here.
 4. **User accepts the replacement:** set it `Accepted` and add a `- Supersedes:` link to the old record. In the old record, change only `Status` to `Superseded` and add a `- Superseded By:` link to the replacement (formats in the template); every other byte stays the same. Reuse an existing Proposed replacement instead of writing another.
 5. Update both index rows. Keep earlier links in a chain; never create self-links or cycles.
 6. **Check**, then write the gap report.
@@ -89,7 +89,7 @@ Write `.agent-doc-skills/adr/gaps/YYYY-MM-DD.md` from [references/gap-report-tem
 
 ## Checks
 
-Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project.
+Script paths are relative to this skill's install directory, not the project. Invoke them as `<skill-dir>/scripts/...`, where `<skill-dir>` is the folder containing this `SKILL.md`; `--root` and the other arguments point at the project. Write the script path out in full in each command instead of storing it in a shell variable, which many permission setups refuse.
 
 ```bash
 python3 <skill-dir>/scripts/check_adr_structure.py --root .
@@ -108,7 +108,7 @@ End with:
 
 - Record and report paths, the resulting status, drivers, assumptions, and open questions.
 - Checker summary lines.
-- After acceptance or supersession, the exact SDD edits, as recommendations for the `software-design-doc` skill, if installed: each section whose `Decisions:` line should add `ADR-NNNN` or replace the old ID, and the `Decisions And Risks` bullet to add or relink. For a Proposed record, say which lines would change once it is accepted.
+- After acceptance or supersession, the exact SDD edits, in the reply itself and not only in the report. Name the `software-design-doc` skill as the one to apply them, then list every section whose `Decisions:` line should add `ADR-NNNN` or replace the old ID, the `Decisions And Risks` bullet to add or relink, and any text or risk that is no longer true. For a Proposed record, give the same list as what would change once it is accepted.
 - Requirement problems found on the way (a driver with no measurable target, a decision that no requirement explains), as recommendations for the `product-doc` skill, if installed.
 
 ## Resources
