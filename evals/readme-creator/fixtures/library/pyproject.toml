@@ -1,0 +1,6 @@
+[project]
+name = "tidemark"
+version = "0.3.0"
+description = "Round times to the nearest slot"
+requires-python = ">=3.10"
+license = "MIT"

@@ -1,6 +1,6 @@
 # Agent Software Doc Skills
 
-**Agent skills that take a project from product intent to built software, with documents that stay true.** They work in Claude Code, OpenAI Codex, and any tool that supports the [Agent Skills](https://agentskills.io/specification) format.
+**Plan a product, document how it works and show people what they can do with it.** These skills work in Claude Code, OpenAI Codex, and any tool that supports the [Agent Skills](https://agentskills.io/specification) format.
 
 ```text
 product-doc                  software-design-doc           architecture-decision-record
@@ -14,12 +14,15 @@ vision.md ──► prd.md  ──►  SDD (plan) ──► build ──► SDD 
 | [product-doc](skills/product-doc) | `docs/product/vision.md`, `docs/product/prd.md` | Capture what you want to build and why through a short interview, then turn it into a PRD with numbered requirements |
 | [software-design-doc](skills/software-design-doc) | `docs/sdd/` | Plan how the PRD will be built, document existing code, check whether the design has drifted, and sync it to as-built† |
 | [architecture-decision-record](skills/architecture-decision-record) | `docs/adr/` | Record why each important technical choice was made, and replace old decisions without losing history |
+| [readme-creator](skills/readme-creator) | Project README and supporting visuals | Give first-time visitors a clear introduction, a useful demonstration and a way to get started |
 
 † Loosely inspired by IEEE 1016. See [Standards and Copyright Notice](#standards-and-copyright-notice).
 
 ## How the Documents Fit Together
 
-Each document holds one kind of truth, and each cites the one above it by ID:
+**For a README**, start with `readme-creator` on its own. It can use the project's code, examples and existing docs. Ask for a visual comparison before editing, a quick critique or a direct rewrite. A desktop app might open with a screenshot. A command-line tool might show a command and its output.
+
+**For planning and engineering**, the other three skills link documents by ID.
 
 - **Vision**: your intent. One page: why the product exists, who it is and isn't for, how it should feel, your principles, what you refuse to build, and what success looks like (`G-001`). No features, dates, or numbers, so it stays true.
 - **PRD**: the contract for a release. Stories (`US-001`), requirements (`FR-001`, `NFR-001`), and success criteria (`SC-001`), each with an ID that never changes meaning.
@@ -40,7 +43,7 @@ Install all the skills from https://github.com/RJTPP/agent-software-doc-skills f
 
 Or install them yourself:
 
-**Claude Code** (as a plugin, all three skills):
+**Claude Code** (as a plugin, all four skills):
 
 ```bash
 claude plugin marketplace add RJTPP/agent-software-doc-skills
@@ -63,10 +66,12 @@ $skill-installer install all skills from RJTPP/agent-software-doc-skills
 
 ## Usage
 
-Ask in your own words; the skills pick a mode from your request.
+Ask in your own words. For example, try one of these requests.
 
 | You say | Skill and mode | Result |
 | --- | --- | --- |
+| "Show me two ways to open our README for a first-time visitor. Leave the repo alone." | `readme-creator` | Two proposals and a recommendation |
+| "Rewrite the README around the example in our quick start." | `readme-creator` | An updated README with a worked example |
 | "Help me write down what this app is for." | `product-doc` vision | A short interview, then a one-page vision for you to confirm |
 | "Write the PRD for the first release." | `product-doc` prd | A Lite PRD from the vision (say "full PRD" for NFRs, metrics, and more) |
 | "Does our PRD still match the vision?" | `product-doc` review | A dated report; documents unchanged |
@@ -81,7 +86,7 @@ Reports are kept apart from your documents, in `.agent-doc-skills/<product|sdd|a
 
 ### Checks
 
-Each skill runs its own structure checker plus a shared trace check. Run them yourself with the script from an installed skill, for example:
+The three planning and engineering skills run their own structure checkers and a shared trace check. `readme-creator` ships no script. The agent previews the README and tries its links and examples as part of the work. To check links between engineering documents, run the script from any of the three linked skills.
 
 ```bash
 python3 <skill-dir>/scripts/check_doc_trace.py --root .                              # broken or missing links between documents
@@ -99,10 +104,6 @@ Version 1.0.0 redesigns `software-design-doc` and adds `product-doc`. Existing i
 - **Drift baselines** are unchanged: the SDD's `Doc Baseline Commit` still works, and drift checks now also watch `docs/product/`.
 - **ADRs** stay valid as they are. New and edited ADRs gain a `Drivers:` line; accepted ADRs are now frozen except for their status.
 - **Modes**: the SDD skill's modes are now `draft`, `review`, `drift-check`, and `sync` (previously `draft+review`, `draft-only`, `review-only`, `drift-check`). The ADR skill's modes are unchanged.
-
-## Ideas for Later
-
-- **readme-creator**: create and update a project README from its documents and code.
 
 ## Standards and Copyright Notice
 

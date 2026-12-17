@@ -1,0 +1,6 @@
+interface:
+  display_name: "README Creator"
+  short_description: "Design and preview a README around what readers can do"
+  default_prompt: "Use $readme-creator to rethink this project's README for a first-time visitor and show me a rendered proposal before editing."
+policy:
+  allow_implicit_invocation: true

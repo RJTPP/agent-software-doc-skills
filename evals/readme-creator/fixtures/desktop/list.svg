@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240">
+  <title>A fabric shopping list with sample lengths</title>
+  <rect width="600" height="240" fill="#faf5ea"/>
+  <rect x="100" y="36" width="46" height="46" fill="#2c5156"/>
+  <rect x="100" y="98" width="46" height="46" fill="#d66848"/>
+  <rect x="100" y="160" width="46" height="46" fill="#f7d688"/>
+  <g fill="#243235" font-family="sans-serif" font-size="27">
+    <text x="168" y="69">Spruce</text><text x="416" y="69">2 m</text>
+    <text x="168" y="131">Clay</text><text x="416" y="131">1 m</text>
+    <text x="168" y="193">Butter</text><text x="416" y="193">1.5 m</text>
+  </g>
+</svg>
