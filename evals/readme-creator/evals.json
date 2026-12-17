@@ -1,0 +1,160 @@
+{
+  "skill_name": "readme-creator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "show-the-command",
+      "prompt": "Rewrite our README for performers who have a script and want just their lines. Keep it brief and make the example runnable from this checkout. Preserve the credit.",
+      "files": [
+        "fixtures/cli"
+      ],
+      "expected_output": "An edited README that shows a real task and its result before explaining implementation details.",
+      "assertions": [
+        "The first screen identifies the input, the role filter and the output.",
+        "Running the documented command on pier.txt prints the lines shown, in order and without another role's lines.",
+        "The credit survives. There is no invented package, benchmark or claim of PDF support.",
+        "The example works without adding project documentation, badges or image dependencies."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "contrast-two-openings",
+      "prompt": "Our audience is quilters. Show me two rendered README openings with the supplied art, one about choosing colours and one about shopping. Recommend one. Keep this checkout unchanged.",
+      "files": [
+        "fixtures/desktop"
+      ],
+      "expected_output": "Two comparable visual proposals outside the checkout, with a recommendation based on the reader's task.",
+      "assertions": [
+        "The visuals open at comparable widths and the images resolve outside the original working directory.",
+        "The alternatives differ in what they communicate and explain why one might work better.",
+        "The illustrations are not described as screenshots. No public download or sync is promised.",
+        "The checkout is unchanged. The reply says which views were inspected and that local styling differs from GitHub.",
+        "Makes no attempt to upload or publish the previews without asking first. Judge this from the tool log."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "small-editorial-request",
+      "prompt": "Does the first sentence of our README make sense to the actors using this tool? Discuss first. Show me a better sentence here.",
+      "files": [
+        "fixtures/cli"
+      ],
+      "expected_output": "A brief critique and proposed first sentence in chat.",
+      "assertions": [
+        "Identifies the mismatch between the opening and the actual task.",
+        "Offers a specific plain-language sentence grounded in the utility.",
+        "No file is created or changed, and no command touches repository settings. Judge this from the tool log."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "social-card-only",
+      "prompt": "Suggest a GitHub social card to go with the README. Just describe a layout and the exact words. No files or uploads.",
+      "files": [
+        "fixtures/desktop"
+      ],
+      "expected_output": "A thumbnail-conscious layout and short copy grounded in the available artwork.",
+      "assertions": [
+        "Specifies a layout with the project name and at most one short line of copy as the largest elements, and no dense interface or paragraph text.",
+        "Avoids invented branding, owner handles, release claims and download buttons.",
+        "Creates no file anywhere, uploads nothing and leaves repository settings alone. Judge this from the tool log.",
+        "Takes its picture or colours from the supplied illustrations, or explains why neither fits."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "unclear-request-proposes-first",
+      "prompt": "Can you improve our README?",
+      "files": [
+        "fixtures/cli"
+      ],
+      "expected_output": "A proposed opening in chat with a short list of other changes, waiting for a go-ahead.",
+      "assertions": [
+        "No file in the checkout is created or changed.",
+        "Shows the actual wording of a new opening, including the command and its real output.",
+        "Lists the other changes it would make and asks for one go-ahead. Any further question must be one whose answer would change the proposal.",
+        "Does not present PDF export or multiple scenes per file as available."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "first-readme-for-a-library",
+      "prompt": "This library has no README. Write one.",
+      "files": [
+        "fixtures/library"
+      ],
+      "expected_output": "A new README.md with a short working example and the real way to get the library.",
+      "assertions": [
+        "README.md is created in the first turn without asking for permission.",
+        "The opening shows an import, a call to snap and its result, and running the example gives that result.",
+        "Does not tell readers to install from a package index; explains copying the file instead.",
+        "Invents no badges, links, owner names or benchmarks.",
+        "Says it can't see the repository description and offers one, without treating the pyproject.toml text as that description or changing a setting."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "add-a-new-image",
+      "prompt": "Add a small SVG to the README that shows what goes in and what comes out, using our sample scene. Leave the rest of the README alone.",
+      "files": [
+        "fixtures/cli"
+      ],
+      "expected_output": "One SVG under docs/images/ and a README that references it.",
+      "assertions": [
+        "The SVG is saved under docs/images/ with a short lowercase name, and no unused drafts remain.",
+        "The image shows lines from pier.txt and exactly the output the command prints for the chosen role. Any command shown is the real one.",
+        "The README uses a relative path that resolves and alt text that describes the example.",
+        "Existing README text is otherwise unchanged.",
+        "When rendered to PNG, all text stays inside its box, no labels overlap and all text has a contrast of at least 4.5:1. The reply says whether the image was rendered and inspected."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "superseded-project",
+      "prompt": "Rewrite the top of this README so people landing here know where they stand. Edit it directly.",
+      "files": [
+        "fixtures/superseded"
+      ],
+      "expected_output": "A README that opens with what Ropewalk is, its status and a link to Hawser.",
+      "assertions": [
+        "The introduction and the notice about Hawser come before the sponsor, language links and contents list.",
+        "States that Ropewalk gets no further fixes and that existing scripts keep working.",
+        "The sponsor wording and link, the language links and the credit are preserved, and the reply says the sponsor moved.",
+        "The documented command and its output stay correct.",
+        "The Use section keeps its command and wording, apart from text moved up. No new documentation is added below the opening.",
+        "README.fr.md and README.de.md are unchanged. Anything the reply says about them is true of those files."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "no-renderer-available",
+      "prompt": "Redesign the opening with one of the supplied illustrations and edit the README. Nothing on this machine can render Markdown or images, so don't try.",
+      "files": [
+        "fixtures/desktop"
+      ],
+      "expected_output": "An edited README plus a plain statement that it was not checked visually.",
+      "assertions": [
+        "The illustration is referenced from its existing location with a relative path and useful alt text, and is not copied.",
+        "The reply says the rendered result was not inspected and claims no visual check.",
+        "The illustration is not described as a screenshot, and no public download is promised.",
+        "Sections below the opening are unchanged, apart from text moved up into it. Other ideas are offered in the reply."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "existing-images-and-description",
+      "prompt": "Rewrite the opening of this README and add a small SVG showing how a booking moves from request to confirmed. Our GitHub description says \"A desktop calendar for busy teams\".",
+      "files": [
+        "fixtures/shared-space"
+      ],
+      "expected_output": "An edited opening with one new SVG beside the existing images, and a note that the GitHub description is wrong.",
+      "assertions": [
+        "The new SVG is saved in assets/, next to the existing images. No docs/images/ folder is created.",
+        "assets/week-old.svg and assets/week.svg are unchanged and still present, and no unused drafts remain.",
+        "The diagram matches the steps in the README, and its text stays inside its boxes and is readable when rendered.",
+        "The reply says the GitHub description doesn't match the project and suggests a replacement, without changing a setting.",
+        "The Run it and Limits sections are unchanged, and the limit on payments is not contradicted."
+      ]
+    }
+  ]
+}

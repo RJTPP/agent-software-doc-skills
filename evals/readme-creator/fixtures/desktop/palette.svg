@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240">
+  <title>Quilt study with three matching fabric colours</title>
+  <defs>
+    <pattern id="quilt" width="94" height="94" patternUnits="userSpaceOnUse">
+      <path fill="#f7d688" d="M0 0h94v94H0z"/>
+      <path fill="#2c5156" d="M0 0h94L47 47 94 94H0l47-47Z"/>
+      <path fill="#d66848" d="M0 0v94l47-47Z"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="240" fill="#faf5ea"/>
+  <rect x="24" y="24" width="330" height="192" fill="url(#quilt)"/>
+  <path fill="#2c5156" d="M380 24h196v56H380z"/>
+  <path fill="#d66848" d="M380 92h196v56H380z"/>
+  <path fill="#f7d688" d="M380 160h196v56H380z"/>
+</svg>

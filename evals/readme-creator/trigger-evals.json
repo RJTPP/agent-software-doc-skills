@@ -1,0 +1,22 @@
+[
+  { "query": "Our GitHub README opens with six badges and a build diagram. Can you redesign it so a new user can see why they'd want the app?", "should_trigger": true },
+  { "query": "Write a README.md for this little command-line utility. Lead with a real example I can run.", "should_trigger": true },
+  { "query": "Show me two rendered alternatives for the top of our README, one with a screenshot and one with the example first. Leave the repo alone.", "should_trigger": true },
+  { "query": "Review our README as a first-time visitor. Which parts would you cut or move? No edits.", "should_trigger": true },
+  { "query": "can you improve our readme? it's kind of a mess", "should_trigger": true },
+  { "query": "This repo doesn't have a README yet. Look at the code and write one.", "should_trigger": true },
+  { "query": "Which of these screenshots should go at the top of the README, and how should I crop it?", "should_trigger": true },
+  { "query": "Our README still says Node 16 and the old install command. Bring it up to date with the current release.", "should_trigger": true },
+  { "query": "Design a GitHub social preview to go with our README. Just describe the layout and wording.", "should_trigger": true },
+  { "query": "The first paragraph of our README is full of buzzwords. Suggest something a newcomer would understand.", "should_trigger": true },
+  { "query": "The README mentions our SQLite choice. Record why we made that decision in an ADR.", "should_trigger": false },
+  { "query": "Use the README and source to write an as-built software design document for maintainers.", "should_trigger": false },
+  { "query": "Read the README and tell me which command starts the server.", "should_trigger": false },
+  { "query": "Give our marketing website a new landing page with a screenshot carousel and pricing cards.", "should_trigger": false },
+  { "query": "Write a CONTRIBUTING.md that explains how to set up the dev environment and open a pull request.", "should_trigger": false },
+  { "query": "Add a changelog entry for version 1.4 from the commits since the last tag.", "should_trigger": false },
+  { "query": "Set up a documentation site with a sidebar and search from the files in docs/.", "should_trigger": false },
+  { "query": "Take the project description from the README and turn it into a PRD for the next release.", "should_trigger": false },
+  { "query": "Write docstrings for every public function in src/parser.py.", "should_trigger": false },
+  { "query": "The install command in the README fails with a permission error on my Mac. Help me work out why.", "should_trigger": false }
+]

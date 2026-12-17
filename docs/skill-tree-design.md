@@ -1,6 +1,6 @@
 # Skill Tree Design
 
-How the three skills in this repository fit together. Exact syntax (IDs, citation lines, statuses) lives in [`shared/doc-tree-conventions.md`](../shared/doc-tree-conventions.md), which every skill ships a copy of.
+The three engineering skills share [document conventions](../shared/doc-tree-conventions.md) for IDs, citations and statuses. The fourth skill, `readme-creator`, helps readers discover and try a project independently of that tree.
 
 ## Goal
 
@@ -31,7 +31,7 @@ Downstream documents cite upstream IDs; upstream documents never list children. 
 
 | # | Decision |
 | --- | --- |
-| 1 | Three skills keep the names `product-doc`, `software-design-doc`, `architecture-decision-record`; all ship as 1.0.0. |
+| 1 | The three linked skills keep the names `product-doc`, `software-design-doc`, `architecture-decision-record`; all ship as 1.0.0. |
 | 2 | `product-doc` writes two documents: a one-page vision from an interview grounded in product design, and a PRD derived from it. |
 | 3 | Vision: nine sections (one-liner; why; for whom and not for whom; job and switch; feel and mental model; 3-5 principles as tradeoffs; non-goals and appetite; outcomes `G-###` with no numbers; leaps of faith and stability footer). |
 | 4 | PRD: Lite by default (goals served, P1/P2/P3 stories with Given/When/Then, EARS-style requirements, scope, open questions); Full adds NFRs, key entities, success criteria, clarifications log, definition of done. Retired IDs table in both. |
@@ -45,7 +45,8 @@ Downstream documents cite upstream IDs; upstream documents never list children. 
 | 12 | `product-doc` may offer, with consent, a 3-5 line product pointer in `AGENTS.md`; never import full documents. |
 | 13 | Checkers print failures only (text by default, `--format json` on request). |
 | 14 | Packaging: Claude Code marketplace manifest, one aligned `agents/openai.yaml` per skill, eval fixtures outside installed skill folders. |
-| 15 | Roadmap: SRS, docs-composer and OpenSpec sync are dropped; `readme-creator` remains a later idea. |
+| 15 | SRS, docs-composer and OpenSpec sync are out of scope. |
+| 16 | `readme-creator` can draw on any of the documents and on working software. A README needs no requirement IDs, baseline, prescribed sections or trace checks. |
 
 ## Skill Outlines
 
@@ -55,13 +56,15 @@ Downstream documents cite upstream IDs; upstream documents never list children. 
 
 **`architecture-decision-record`** (updated). Modes unchanged (`draft+review`, `draft-only`, `review-only`, `supersede`). Template gains `Drivers:` and optional Confirmation; adds a structure checker.
 
+**`readme-creator`**. Start with what a visitor wants to do. Choose the most useful evidence, such as a screen, example or result. Support focused editorial feedback, mockups outside the checkout and direct edits. Propose before editing when the request is unclear. Check the repository description against the opening, and leave the setting to the user. Make social previews optional. Keep project-specific styles and layout choices with the user.
+
 ## Repository Layout
 
 ```text
-shared/doc-tree-conventions.md      canonical; synced into each skill's references/
+shared/doc-tree-conventions.md      canonical for the three linked skills
 scripts/                            canonical shared scripts; synced into skills
 scripts/sync-map.json               which files are duplicated where
-skills/<name>/                      installable skill (SKILL.md, references/, scripts/, agents/)
+skills/<name>/                      SKILL.md, references/, agents/, optional scripts/
 evals/<name>/                       evals.json and fixtures (not installed with the skill)
 tests/                              unit tests for scripts
 docs/skill-tree-design.md           this document
