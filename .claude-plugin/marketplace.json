@@ -4,19 +4,20 @@
     "name": "RJTPP"
   },
   "metadata": {
-    "description": "Skills that take a project from product intent to as-built documentation: vision and PRD, software design doc, and architecture decision records.",
-    "version": "1.0.0"
+    "description": "Plan a product, document the design and decisions, and present the software with a clear project README.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "software-doc-skills",
-      "description": "product-doc (vision + PRD), software-design-doc (plan and as-built SDD with drift checks), and architecture-decision-record (ADRs), linked by shared requirement IDs.",
+      "description": "Three linked skills for product documents, software design and architecture decisions, plus readme-creator for project presentation and visual previews.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/product-doc",
         "./skills/software-design-doc",
-        "./skills/architecture-decision-record"
+        "./skills/architecture-decision-record",
+        "./skills/readme-creator"
       ]
     }
   ]
