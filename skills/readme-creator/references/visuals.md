@@ -16,9 +16,9 @@ When you draw an SVG or diagram, render it and look before you finish. `rsvg-con
 
 For a short project name, try an 88 px icon to the left of a 32 px title. Centre the pair and align their vertical centres. Check the visible artwork because desktop icons often include transparent margins. If the name wraps on a phone, try stacking the pair.
 
-Keep the tagline and plain description together. When platform details or quick links follow, try a thin divider after the description. A centred 1 px line at 90% of the content width gives the two groups a little separation. Skip it if spacing alone works.
+Use whitespace to group the title, introduction, quick links and first image. A screenshot often gives the opening a clear ending on its own. Add a divider only when it helps readers recognise a change of section.
 
-Prefer a live heading. GitHub adds a line under an H1. If the design calls for just one line below the description, a centred paragraph with a title image avoids that underline but loses the heading in the document outline. Use the project name as alt text, give the decorative icon and divider empty alt text, and keep the description and links as text. Test light and dark variants with `<picture>` and check the fallback. A translucent SVG strip with `width="90%"` and `height="1"` can stand in for a heavier Markdown rule.
+Prefer a live heading. GitHub adds a line under an H1. For an opening without that line, a centred paragraph with a title image trades away the heading in the document outline. Use the project name as alt text, give a decorative icon empty alt text, and keep the description and links as text. Test light and dark variants with `<picture>` and check the fallback.
 
 For a rounded square, try an Apple-style squircle with a corner radius of 22.4% of the visible width and 60% corner smoothing in Figma. Export the curve as an SVG path. Preserve distinctive silhouettes and reuse existing artwork where possible. If the README needs different bounds or curves, save a separate asset in the documentation images folder and leave the app icon alone.
 
