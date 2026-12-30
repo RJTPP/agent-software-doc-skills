@@ -12,6 +12,22 @@ Save new images where the project already keeps them. If there is no such place,
 
 When you draw an SVG or diagram, render it and look before you finish. `rsvg-convert` or ImageMagick can turn it into a PNG without a browser. Check that text stays inside its box, arrow labels fit in the gap without reaching a box or line, labels don't touch and every word has a contrast of at least 4.5:1. Look again after every change to the layout. Fonts vary between machines, so leave spare room around text. If you can't render it, say so in the reply.
 
+## Pair an app icon with the title
+
+For a short project name, try an 88 px icon beside the title. Keep the name as text in a single heading so readers can select it and find it in the document outline. GitHub supplies the typography, theme colours and thin underline.
+
+```html
+<h1 align="center"><img src="docs/images/readme-icon.svg" width="88" align="absmiddle" alt="">&ensp;&thinsp;Meadow</h1>
+```
+
+The `&ensp;&thinsp;` pair adds roughly 22 px of space at a 32 px heading size. The exact gap depends on the font. Give the decorative icon empty alt text. Check the visible artwork because desktop icons often include transparent margins. Preview both themes on a narrow phone. If the title wraps, try a smaller icon or stack the pair.
+
+If the icon sits too close to the heading underline, try 6 px of transparent space below the artwork. For an 88 px square displayed at full width, extend the SVG canvas and `viewBox` downwards to an 88 × 94 ratio. Keep the artwork and top edge fixed. With `absmiddle`, this moves the title about 3 px lower relative to the icon. Check the alignment at reading size.
+
+Use whitespace to group the introduction, quick links and first image. A screenshot often gives the opening a clear ending on its own. Add a divider only when it helps readers recognise a change of section.
+
+For a rounded square, try an Apple-style squircle with a corner radius of 22.4% of the visible width and 60% corner smoothing in Figma. Export the curve as an SVG path. Preserve distinctive silhouettes and reuse existing artwork where possible. If the README needs different bounds or curves, save a separate asset in the documentation images folder and leave the app icon alone.
+
 ## Preview the actual Markdown
 
 1. Resolve relative paths as if the draft were in its target directory. For a preview-only request, use a temporary mirror or map the assets without writing to the checkout. Keep preview-only controls, machine paths and embedded preview data out of the Markdown.
