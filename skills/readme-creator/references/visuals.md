@@ -22,6 +22,8 @@ For a short project name, try an 88 px icon beside the title. Keep the name as t
 
 The `&ensp;&thinsp;` pair adds roughly 22 px of space at a 32 px heading size. The exact gap depends on the font. Give the decorative icon empty alt text. Check the visible artwork because desktop icons often include transparent margins. Preview both themes on a narrow phone. If the title wraps, try a smaller icon or stack the pair.
 
+If the icon sits too close to the heading underline, try 6 px of transparent space below the artwork. For an 88 px square displayed at full width, extend the SVG canvas and `viewBox` downwards to an 88 × 94 ratio. Keep the artwork and top edge fixed. With `absmiddle`, this moves the title about 3 px lower relative to the icon. Check the alignment at reading size.
+
 Use whitespace to group the introduction, quick links and first image. A screenshot often gives the opening a clear ending on its own. Add a divider only when it helps readers recognise a change of section.
 
 For a rounded square, try an Apple-style squircle with a corner radius of 22.4% of the visible width and 60% corner smoothing in Figma. Export the curve as an SVG path. Preserve distinctive silhouettes and reuse existing artwork where possible. If the README needs different bounds or curves, save a separate asset in the documentation images folder and leave the app icon alone.
