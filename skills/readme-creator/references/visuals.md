@@ -12,6 +12,16 @@ Save new images where the project already keeps them. If there is no such place,
 
 When you draw an SVG or diagram, render it and look before you finish. `rsvg-convert` or ImageMagick can turn it into a PNG without a browser. Check that text stays inside its box, arrow labels fit in the gap without reaching a box or line, labels don't touch and every word has a contrast of at least 4.5:1. Look again after every change to the layout. Fonts vary between machines, so leave spare room around text. If you can't render it, say so in the reply.
 
+## Pair an app icon with the title
+
+For a short project name, try an 88 px icon to the left of a 32 px title. Centre the pair and align their vertical centres. Check the visible artwork because desktop icons often include transparent margins. If the name wraps on a phone, try stacking the pair.
+
+Keep the tagline and plain description together. When platform details or quick links follow, try a thin divider after the description. A centred 1 px line at 90% of the content width gives the two groups a little separation. Skip it if spacing alone works.
+
+Prefer a live heading. GitHub adds a line under an H1. If the design calls for just one line below the description, a centred paragraph with a title image avoids that underline but loses the heading in the document outline. Use the project name as alt text, give the decorative icon and divider empty alt text, and keep the description and links as text. Test light and dark variants with `<picture>` and check the fallback. A translucent SVG strip with `width="90%"` and `height="1"` can stand in for a heavier Markdown rule.
+
+For a rounded square, try an Apple-style squircle with a corner radius of 22.4% of the visible width and 60% corner smoothing in Figma. Export the curve as an SVG path. Preserve distinctive silhouettes and reuse existing artwork where possible. If the README needs different bounds or curves, save a separate asset in the documentation images folder and leave the app icon alone.
+
 ## Preview the actual Markdown
 
 1. Resolve relative paths as if the draft were in its target directory. For a preview-only request, use a temporary mirror or map the assets without writing to the checkout. Keep preview-only controls, machine paths and embedded preview data out of the Markdown.
