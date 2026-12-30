@@ -17,10 +17,10 @@ When you draw an SVG or diagram, render it and look before you finish. `rsvg-con
 For a short project name, try an 88 px icon beside the title. Keep the name as text in a single heading so readers can select it and find it in the document outline. GitHub supplies the typography, theme colours and thin underline.
 
 ```html
-<h1 align="center"><img src="docs/images/readme-icon.svg" width="88" align="absmiddle" alt=""> Meadow</h1>
+<h1 align="center"><img src="docs/images/readme-icon.svg" width="88" align="absmiddle" alt="">&ensp;&thinsp;Meadow</h1>
 ```
 
-Give the decorative icon empty alt text. Check the visible artwork because desktop icons often include transparent margins. Preview both themes on a narrow phone. If the title wraps, try a smaller icon or stack the pair.
+The `&ensp;&thinsp;` pair adds roughly 22 px of space at a 32 px heading size. The exact gap depends on the font. Give the decorative icon empty alt text. Check the visible artwork because desktop icons often include transparent margins. Preview both themes on a narrow phone. If the title wraps, try a smaller icon or stack the pair.
 
 Use whitespace to group the introduction, quick links and first image. A screenshot often gives the opening a clear ending on its own. Add a divider only when it helps readers recognise a change of section.
 
